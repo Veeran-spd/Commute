@@ -21,18 +21,18 @@
   --ground: #f5f5f7;
   --tile: #ffffff;
   --ink: #1d1d1f;
-  --ink-2: #6e6e73;
-  --ink-3: #86868b;
+  --ink-2: #636368;
+  --ink-3: #6e6e73;
   --rule: #d2d2d7;
   --fill: #e8e8ed;
   --link: #0066cc;
   --action: #0071e3;
   --on-action: #ffffff;
   --bar: rgba(245, 245, 247, 0.82);
-  --good: #248a3d;   --good-tint: #e3f3e6;
+  --good: #1d7a36;   --good-tint: #e3f3e6;
   --minor: #b25000;  --minor-tint: #fdf0e1;
   --severe: #d70015; --severe-tint: #fde8ea;
-  --quiet: #6e6e73;  --quiet-tint: #ececf0;
+  --quiet: #636368;  --quiet-tint: #ececf0;
   --northern: #1d1d1f; /* the Northern line is drawn in black on TfL's map */
   --sport: #0066cc; --festival: #8944ab; --protest: #b25000; --works: #6e6e73;
   --bus: #dc241f; /* London bus red, for route numbers */
@@ -346,6 +346,54 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   #btn-act::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.5-5.8'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.5-5.8'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; }
   #btn-act:disabled::before { display: none; }
 }
+
+/* ---------- tune-up, December 2026 ---------- */
+/* Bigger tap areas: what you see stays the same size, the area that takes a tap grows to about 44px. */
+.pages a, .seg button, .chip, .recent button, #btn-act { position: relative; }
+.pages a::after, .seg button::after, .chip::after, .recent button::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 46px; transform: translateY(-50%); }
+#btn-act::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: 46px; transform: translate(-50%, -50%); }
+.more-link { position: relative; z-index: 1; padding-block: 12px; margin-top: 2px; margin-bottom: -12px; }
+.cta a { padding-block: 10px; margin-block: -10px; }
+.swap { position: relative; z-index: 1; padding: 12px 8px; margin: -12px -8px; }
+.stop-link { position: relative; z-index: 1; padding-block: 11px; margin-block: -11px; }
+footer a { padding-block: 14px; }
+/* Red badge text on its own tint in dark mode. */
+:root { --severe-ink: #d70015; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --severe-ink: #ff6961; } }
+:root[data-theme="dark"] { --severe-ink: #ff6961; }
+.badge.severe, .tag.severe { color: var(--severe-ink); }
+/* A smaller header on phones, so the page's first tile is on the first screen. */
+@media (max-width: 734px) {
+  .hero { padding-block: 22px 22px; }
+  .glyph { width: 40px; height: 40px; margin-bottom: 10px; }
+  .glyph svg { width: 22px; height: 22px; }
+  .headline { margin-top: 6px; font-size: 34px; line-height: 1.1; }
+  .subhead { margin-top: 10px; font-size: 17px; line-height: 1.4; }
+  .detail { margin-top: 8px; font-size: 15px; }
+  .tag { margin-top: 12px; }
+  .cta { margin-top: 14px; font-size: 15px; }
+  .meta { margin-top: 12px; }
+}
+
+/* ---------- commute tune-up ---------- */
+.subhead .narrow-only, .eyebrow .narrow-only { display: none; }
+@media (max-width: 734px) {
+  .subhead .wide-only, .eyebrow .wide-only { display: none; }
+  .subhead .narrow-only { display: block; }
+  .eyebrow .narrow-only { display: inline; }
+  .hero { padding-bottom: 16px; }
+}
+/* tiles that fold away when all is well */
+.fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold[open] > summary .chev { transform: rotate(225deg); margin-bottom: -3px; }
+.tile .fold-h { margin: 0; min-width: 0; font-family: var(--font-text); font-size: 17px; line-height: 1.47; font-weight: 400; letter-spacing: -0.012em; }
+.fold-h .kicker, .fold-h .fold-title, .fold-h .lede { display: block; }
+.fold-title { margin-top: 3px; font-family: var(--font-display); font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: 0.007em; color: var(--ink); text-wrap: balance; }
+.fold-h .lede.warn { color: var(--minor); font-weight: 600; }
+.fold-body { margin-top: 20px; }
+.fold-body > .lede:first-child { margin-top: 0; }
+@media (max-width: 734px) { .fold-title { font-size: 24px; line-height: 1.17; } }
 </style>
 </head>
 <body>
@@ -402,29 +450,37 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   </div>
 
   <section class="tile" id="bus-tile">
-    <div class="bus-top">
-      <div>
-        <div class="kicker">By bus</div>
-        <h2>Work and back</h2>
+    <details class="fold" id="bus-fold">
+      <summary>
+        <h2 class="fold-h"><span class="kicker">By bus</span><span class="fold-title">Work and back</span><span class="lede" id="bus-sum">Your back-up route for strike days. About 80 minutes.</span></h2>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">
+        <div class="seg" role="group" aria-label="Direction">
+          <button type="button" id="bus-out" aria-pressed="true">To work</button>
+          <button type="button" id="bus-home" aria-pressed="false">To home</button>
+        </div>
+        <p class="lede" id="bus-lede"></p>
+        <ol class="steps" id="bus-steps"></ol>
+        <p class="bus-note" id="bus-note"></p>
       </div>
-      <div class="seg" role="group" aria-label="Direction">
-        <button type="button" id="bus-out" aria-pressed="true">To work</button>
-        <button type="button" id="bus-home" aria-pressed="false">To home</button>
-      </div>
-    </div>
-    <p class="lede" id="bus-lede"></p>
-    <ol class="steps" id="bus-steps"></ol>
-    <p class="bus-note" id="bus-note"></p>
+    </details>
   </section>
 
-  <section class="tile">
-    <div class="kicker">Your route</div>
-    <h2>12 stations, about 20 minutes</h2>
-    <p class="lede">Edgware branch to Camden Town, then the Charing Cross branch.</p>
-    <ol class="route" id="route" aria-label="Stations on your route"></ol>
-    <ul class="issues" id="issues" hidden></ul>
-    <p class="route-key" id="route-key" hidden><span class="k issue">Delays or a station problem</span><span class="k closed">No service or closed</span></p>
-    <p class="ok-note" id="route-ok">Station problems appear here.</p>
+  <section class="tile" id="route-tile">
+    <details class="fold" id="route-fold">
+      <summary>
+        <h2 class="fold-h"><span class="kicker">Your route</span><span class="fold-title">12 stations, about 20 minutes</span><span class="lede" id="route-sum">Station problems appear here.</span></h2>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">
+        <p class="lede">Edgware branch to Camden Town, then the Charing Cross branch.</p>
+        <ol class="route" id="route" aria-label="Stations on your route"></ol>
+        <ul class="issues" id="issues" hidden></ul>
+        <p class="route-key" id="route-key" hidden><span class="k issue">Delays or a station problem</span><span class="k closed">No service or closed</span></p>
+        <p class="ok-note" id="route-ok">Station problems appear here.</p>
+      </div>
+    </details>
   </section>
 
   <section class="tile">
@@ -466,7 +522,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   ];
   const WINDOWS = [['Morning commute', 360, 600, 'am', 'morning'], ['Evening commute', 960, 1140, 'pm', 'evening']];
   const CHECKS = [350, 440, 950, 1040]; // scheduled checks, 05:50, 07:20, 15:50 and 17:20 on weekdays
-  const SEED_UPCOMING = [{"commute": "High", "end": "2026-11-27T18:00", "impact": "TfL expects no Piccadilly or Circle line all day on Thursday, no Waterloo & City from midday, a reduced service on the other lines, including the Northern line, from 10:00, and no Tube trains at all after 21:00. On Friday trains restart from about 07:00 with disruption across the network (no Piccadilly, Circle or Waterloo & City until midday) and a normal service from about 18:00; the Elizabeth line, Overground, DLR and buses run as normal but much busier.", "name": "Tube drivers' strike (RMT), 1 of 8", "start": "2026-11-26T12:00", "type": "Strike", "url": "https://tfl.gov.uk/campaign/strikes"}, {"commute": "High", "end": "2026-12-18T12:00", "impact": "As for 26 Nov. Falls in the busiest week before Christmas.", "name": "Tube drivers' strike (RMT), 2 of 8", "start": "2026-12-17T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "Low", "end": "2026-12-20T12:00", "impact": "As for 26 Nov. Last Saturday before Christmas, so roads and buses very busy.", "name": "Tube drivers' strike (RMT), 3 of 8", "start": "2026-12-19T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-01-05T12:00", "impact": "As for 26 Nov. First week back at work.", "name": "Tube drivers' strike (RMT), 4 of 8", "start": "2027-01-04T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-01-07T12:00", "impact": "As for 26 Nov.", "name": "Tube drivers' strike (RMT), 5 of 8", "start": "2027-01-06T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-02-18T12:00", "impact": "As for 26 Nov.", "name": "Tube drivers' strike (RMT), 6 of 8", "start": "2027-02-17T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-02-24T12:00", "impact": "As for 26 Nov.", "name": "Tube drivers' strike (RMT), 7 of 8", "start": "2027-02-23T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-02-26T12:00", "impact": "As for 26 Nov. The strike mandate ends on 26 Feb, so more dates are possible without a deal.", "name": "Tube drivers' strike (RMT), 8 of 8", "start": "2027-02-25T12:00", "type": "Strike", "url": "https://www.timeout.com/london/news/tube-and-train-strikes-christmas-winter-2026-2027-full-list-of-dates-and-lines-110626"}];
+  const SEED_UPCOMING = [{"commute": "High", "end": "2026-12-18T12:00", "impact": "As for 26 Nov. Falls in the busiest week before Christmas.", "name": "Tube drivers' strike (RMT), 2 of 8", "start": "2026-12-17T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "Low", "end": "2026-12-20T12:00", "impact": "As for 26 Nov. Last Saturday before Christmas, so roads and buses very busy.", "name": "Tube drivers' strike (RMT), 3 of 8", "start": "2026-12-19T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-01-05T12:00", "impact": "As for 26 Nov. First week back at work.", "name": "Tube drivers' strike (RMT), 4 of 8", "start": "2027-01-04T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-01-07T12:00", "impact": "As for 26 Nov.", "name": "Tube drivers' strike (RMT), 5 of 8", "start": "2027-01-06T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-02-18T12:00", "impact": "As for 26 Nov.", "name": "Tube drivers' strike (RMT), 6 of 8", "start": "2027-02-17T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-02-24T12:00", "impact": "As for 26 Nov.", "name": "Tube drivers' strike (RMT), 7 of 8", "start": "2027-02-23T12:00", "type": "Strike", "url": "https://www.itv.com/news/2026-11-06/tube-drivers-to-strike-over-christmas-period-in-long-running-dispute"}, {"commute": "High", "end": "2027-02-26T12:00", "impact": "As for 26 Nov. The strike mandate ends on 26 Feb, so more dates are possible without a deal.", "name": "Tube drivers' strike (RMT), 8 of 8", "start": "2027-02-25T12:00", "type": "Strike", "url": "https://www.timeout.com/london/news/tube-and-train-strikes-christmas-winter-2026-2027-full-list-of-dates-and-lines-110626"}];
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -690,7 +746,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     if (w) when = `${w[0]} until ${hm(w[2])}`;
     else if (!weekday(l)) when = 'No commute today';
     else { const n = nextAfter(WINDOWS.map((x) => x[1])); if (n) when = `Next commute ${n.label} at ${hm(n.m)}`; }
-    $('eyebrow').textContent = `${fmt(now, { weekday: 'long', day: 'numeric', month: 'long' })} · ${when}`;
+    $('eyebrow').innerHTML = `<span class="wide-only">${esc(fmt(now, { weekday: 'long', day: 'numeric', month: 'long' }))}</span><span class="narrow-only">${esc(fmt(now, { weekday: 'short', day: 'numeric', month: 'short' }))}</span> · ${esc(when)}`;
 
     const lv = S.phase === 'ready' ? S.level : 'unknown';
     $('glyph').className = `glyph ${lv}`;
@@ -710,7 +766,9 @@ footer .sep { margin: 0 8px; color: var(--rule); }
       else sub = S.reasons.join(' ') || 'TfL hasn’t given any details yet.';
     }
     $('headline').textContent = head;
-    $('subhead').innerHTML = (Array.isArray(sub) ? sub : [sub]).map((x) => `<span>${esc(x)}</span>`).join('');
+    const brief = S.phase === 'ready' && S.level === 'good' ? 'Running normally in both directions.' : ''; // the phone's short version
+    $('subhead').innerHTML = (Array.isArray(sub) ? sub : [sub]).map((x) => `<span${brief ? ' class="wide-only"' : ''}>${esc(x)}</span>`).join('')
+      + (brief ? `<span class="narrow-only">${esc(brief)}</span>` : '');
     const tag = $('tag');
     if (S.phase === 'ready' && S.unlocated) {
       tag.hidden = false;
@@ -829,6 +887,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     });
     return { marks, items };
   }
+  let routeIssues = 0;
   function renderRoute() {
     const by = {};
     S.stations.forEach((s) => (by[s.station] = by[s.station] || []).push(s.text));
@@ -844,6 +903,10 @@ footer .sep { margin: 0 8px; color: var(--rule); }
       ...S.stations.map((s) => `<li><span class="dot ${isClosure(s.text) ? 'severe' : ''}"></span><span><b>${esc(s.station)}.</b> ${esc(s.text)}</span></li>`),
     ].join('');
     const any = items.length + S.stations.length;
+    const sum = $('route-sum');
+    sum.className = `lede${any ? ' warn' : ''}`;
+    sum.textContent = S.phase !== 'ready' ? 'Station problems appear here after each check.' : any ? `${any} ${any > 1 ? 'problems' : 'problem'} on your route` : 'No problems at your 12 stations.';
+    routeIssues = any;
     $('issues').hidden = !any;
     $('route-key').hidden = !any;
     $('route-ok').hidden = !!any;
@@ -932,27 +995,27 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   function stopName(st) { // the stop name opens Google Maps; the pin stays on the line with the last word
     if (!st.ll) return `<b>${esc(st.from)}</b>`;
     const m = st.from.match(/^(.*\s)(\S+)$/) || [null, '', st.from];
-    return `<a class="stop-link" href="${MAPS(st.ll)}" target="_blank" rel="noopener" aria-label="${esc(st.from.replace(/^From /, ''))} on Google Maps"><b>${esc(m[1])}<span class="nw">${esc(m[2])}${PIN}</span></b></a>`;
+    return `<a class="stop-link" href="${MAPS(st.ll)}" target="_blank" rel="noopener" aria-label="${esc(st.from)}, on Google Maps"><b>${esc(m[1])}<span class="nw">${esc(m[2])}${PIN}</span></b></a>`;
   }
   const BUS = {
     out: {
       lede: 'From home to work. About 80 minutes, with two changes.',
       steps: [
-        { walk: 'Walk to The Quadrant', sub: '9 min · Stop T, towards Hendon Central' },
+        { walk: 'Walk to The Quadrant', sub: 'Stop T, towards Hendon Central' },
         { lines: ['SL10', '143', '326'], stop: '490013512T', ll: '51.58954,-0.22093', page: '490013512T/the-quadrant', from: 'From The Quadrant, Stop T', sub: '7 min to Hendon Central. The 143 and 326 stop at Stop G, where the 113 leaves. The SL10 stops at Stop B, a short walk away.' },
         { lines: ['113'], stop: '490000106G', ll: '51.58386,-0.22808', page: '490000106G/hendon-central-station', from: 'From Hendon Central, Stop G', sub: 'About 45 min to Baker Street Station, Stop B. Walk to Stop D for the next bus.' },
         { lines: ['18', '27', '205'], stop: '490000011D', ll: '51.52242,-0.15628', page: '490000011D/baker-street-station', from: 'From Baker Street Station, Stop D', sub: '4 min to Great Portland Street Station, Stop H' },
-        { walk: 'Walk to work', sub: '5 min' },
+        { walk: 'Walk to work', sub: '' },
       ],
     },
     home: {
       lede: 'From work back home. About 80 minutes, with two changes.',
       steps: [
-        { walk: 'Walk to Warren Street Station', sub: '3 min · Stop V on Euston Road, towards Baker Street' },
+        { walk: 'Walk to Warren Street Station', sub: 'Stop V on Euston Road, towards Baker Street' },
         { lines: ['18', '27', '205'], stop: '490000252V', ll: '51.52458,-0.13919', page: '490000252V/warren-street-stn-tottenham-court-rd/', from: 'From Warren Street Station, Stop V', sub: '6 min to Baker Street Station, Stop E. Walk to Stop C for the 113.' },
         { lines: ['113'], stop: '490000011ZZ', ll: '51.52284,-0.15795', page: '490000011ZZ/baker-street-station', from: 'From Baker Street Station, Stop C', sub: 'About 45 min to Hendon Central, Stop E. Walk to Stop F for the last bus.' },
         { lines: ['143', '326'], stop: '490000106F', ll: '51.5839,-0.22868', page: '490000106F/hendon-central-station', from: 'From Hendon Central, Stop F', sub: '8 min to The Quadrant, Stop S' },
-        { walk: 'Walk home', sub: '7 min' },
+        { walk: 'Walk home', sub: '' },
       ],
     },
   };
@@ -973,7 +1036,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     $('bus-home').setAttribute('aria-pressed', String(busDir === 'home'));
     $('bus-lede').textContent = d.lede;
     $('bus-steps').innerHTML = d.steps.map((st) => (st.walk
-      ? `<li class="walk"><span class="ico">${WALK}</span><span class="step-main"><b>${esc(st.walk)}</b><span>${esc(st.sub)}</span></span></li>`
+      ? `<li class="walk"><span class="ico">${WALK}</span><span class="step-main"><b>${esc(st.walk)}</b>${st.sub ? `<span>${esc(st.sub)}</span>` : ''}</span></li>`
       : `<li><span class="ico bus">${BUSICON}</span><span class="step-main"><span class="routes">${st.lines.map((n) => `<span class="route-no">${esc(n)}</span>`).join('')}</span>${stopName(st)}<span>${esc(st.sub)}</span></span>${etaHtml(st)}</li>`)).join('');
 
     $('bus-note').textContent = 'Live bus times from TfL, refreshed with the page. Times in traffic can vary.';
@@ -989,12 +1052,31 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   $('bus-out').addEventListener('click', () => setBusDir('out'));
   $('bus-home').addEventListener('click', () => setBusDir('home'));
 
+  /* ---------- tiles that fold away when all is well ---------- */
+  const wideScreen = window.matchMedia('(min-width: 735px)');
+  const folds = { bus: { el: $('bus-fold'), user: false }, route: { el: $('route-fold'), user: false } };
+  Object.values(folds).forEach((f) => f.el.querySelector('summary').addEventListener('click', () => { f.user = true; }));
+  folds.bus.el.addEventListener('toggle', () => { if (folds.bus.el.open) loadBuses(); });
+  function strikeClose() { // a strike that is on now or starts within 12 hours
+    const now = Date.now();
+    return comingItems().some((x) => x.kind === 'strike' && x.to > now && x.from - now < 12 * 3600e3);
+  }
+  function syncFolds() {
+    const delays = S.phase === 'ready' && S.affects && (S.level === 'minor' || S.level === 'severe');
+    const strike = strikeClose();
+    $('bus-sum').textContent = strike ? 'A strike is on or close. This is your back-up route.' : delays ? 'Delays on your route. This is your back-up.' : 'Your back-up route for strike days. About 80 minutes.';
+    const want = { bus: wideScreen.matches || delays || strike, route: wideScreen.matches || routeIssues > 0 };
+    for (const [name, f] of Object.entries(folds)) if (!f.user && f.el.open !== want[name]) f.el.open = want[name];
+  }
+  wideScreen.addEventListener('change', syncFolds);
+
   function renderAll() {
     renderHero();
 
     renderTrains();
 
     renderBus(); renderRoute(); renderComing(); renderLog();
+    syncFolds();
   }
 
   /* ---------- live TfL (laptop version) ---------- */
@@ -1096,7 +1178,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
       S.trains = { work: ok(ha) ? toWork(ha.value) : null, home: ok(ta) ? toHome(ta.value) : null, wrr: ok(wa) ? toHome(wa.value) : null };
       if (di.status === 'fulfilled') S.stations = mapStations(di.value);
       if (pl.status === 'fulfilled') S.planned = mapPlanned(pl.value);
-      await Promise.allSettled([loadBuses(), loadCrowding()]);
+      await Promise.allSettled([folds.bus.el.open ? loadBuses() : null, loadCrowding()]);
     } finally {
       busy = false; setBusy(false);
       nextAt = Date.now() + 60e3;

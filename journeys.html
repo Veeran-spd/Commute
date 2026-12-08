@@ -21,18 +21,18 @@
   --ground: #f5f5f7;
   --tile: #ffffff;
   --ink: #1d1d1f;
-  --ink-2: #6e6e73;
-  --ink-3: #86868b;
+  --ink-2: #636368;
+  --ink-3: #6e6e73;
   --rule: #d2d2d7;
   --fill: #e8e8ed;
   --link: #0066cc;
   --action: #0071e3;
   --on-action: #ffffff;
   --bar: rgba(245, 245, 247, 0.82);
-  --good: #248a3d;   --good-tint: #e3f3e6;
+  --good: #1d7a36;   --good-tint: #e3f3e6;
   --minor: #b25000;  --minor-tint: #fdf0e1;
   --severe: #d70015; --severe-tint: #fde8ea;
-  --quiet: #6e6e73;  --quiet-tint: #ececf0;
+  --quiet: #636368;  --quiet-tint: #ececf0;
   --northern: #1d1d1f; /* the Northern line is drawn in black on TfL's map */
   --sport: #0066cc; --festival: #8944ab; --protest: #b25000; --works: #6e6e73;
   --bus: #dc241f; /* London bus red, for route numbers */
@@ -290,6 +290,47 @@ footer .sep { margin: 0 8px; color: var(--rule); }
 /* four tabs on small phones: a little less padding, the same on every page so the tabs never jump */
 @media (max-width: 400px) { .pages a { padding: 5px 8px; } }
 @media (max-width: 374px) { .pages a { padding: 5px 6px; } }
+
+/* ---------- tune-up, December 2026 ---------- */
+/* Bigger tap areas: what you see stays the same size, the area that takes a tap grows to about 44px. */
+.pages a, .seg button, .chip, .recent button, #btn-act { position: relative; }
+.pages a::after, .seg button::after, .chip::after, .recent button::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 46px; transform: translateY(-50%); }
+#btn-act::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: 46px; transform: translate(-50%, -50%); }
+.more-link { position: relative; z-index: 1; padding-block: 12px; margin-top: 2px; margin-bottom: -12px; }
+.cta a { padding-block: 10px; margin-block: -10px; }
+.swap { position: relative; z-index: 1; padding: 12px 8px; margin: -12px -8px; }
+.stop-link { position: relative; z-index: 1; padding-block: 11px; margin-block: -11px; }
+footer a { padding-block: 14px; }
+/* Red badge text on its own tint in dark mode. */
+:root { --severe-ink: #d70015; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --severe-ink: #ff6961; } }
+:root[data-theme="dark"] { --severe-ink: #ff6961; }
+.badge.severe, .tag.severe { color: var(--severe-ink); }
+/* A smaller header on phones, so the page's first tile is on the first screen. */
+@media (max-width: 734px) {
+  .hero { padding-block: 22px 22px; }
+  .glyph { width: 40px; height: 40px; margin-bottom: 10px; }
+  .glyph svg { width: 22px; height: 22px; }
+  .headline { margin-top: 6px; font-size: 34px; line-height: 1.1; }
+  .subhead { margin-top: 10px; font-size: 17px; line-height: 1.4; }
+  .detail { margin-top: 8px; font-size: 15px; }
+  .tag { margin-top: 12px; }
+  .cta { margin-top: 14px; font-size: 15px; }
+  .meta { margin-top: 12px; }
+}
+
+/* ---------- journeys tune-up ---------- */
+.fare { margin-top: 4px; }
+.fare b { color: var(--ink); font-weight: 600; }
+.trip-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 12px 0 -12px; }
+.trip-links .more-link { margin-bottom: 0; }
+#near-me[disabled] { opacity: 0.6; cursor: default; }
+@media (max-width: 400px) { .seg button { padding-inline: 10px; } }
+@media (max-width: 350px) { .seg button { padding-inline: 7px; font-size: 14px; } }
+@media (max-width: 480px) { /* other times: the times and the length on one line, the lines underneath */
+  .opts button { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+  .opts .ls { grid-column: 1 / -1; grid-row: 2; }
+}
 </style>
 </head>
 <body>
@@ -312,7 +353,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   <section class="tile">
     <form class="plan" id="plan" autocomplete="off" novalidate>
       <div class="field">
-        <div class="field-head"><label for="from">From</label></div>
+        <div class="field-head"><label for="from">From</label><button class="swap" type="button" id="near-me">Use my location</button></div>
         <input id="from" type="text" inputmode="search" enterkeyhint="next" spellcheck="false" autocapitalize="words" placeholder="Station name" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list">
         <ul class="suggest" id="from-list" role="listbox" aria-label="Matching stations" hidden></ul>
       </div>
@@ -325,6 +366,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
         <div class="seg" role="group" aria-label="When">
           <button type="button" id="w-now" aria-pressed="true">Leave now</button>
           <button type="button" id="w-later" aria-pressed="false">Leave later</button>
+          <button type="button" id="w-arrive" aria-pressed="false">Arrive by</button>
         </div>
         <div class="later" id="later" hidden>
           <input type="date" id="date" aria-label="Date">
@@ -341,8 +383,9 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     <div class="kicker" id="trip-kicker">Your journey</div>
     <h2 id="trip-title"></h2>
     <p class="lede" id="trip-lede"></p>
+    <p class="lede fare" id="trip-fare" hidden></p>
     <ol class="trip" id="trip"></ol>
-    <a class="more-link" id="trip-loos" href="toilets.html#journey">Toilets on this route</a>
+    <div class="trip-links"><a class="more-link" id="trip-loos" href="toilets.html#journey">Toilets on this route</a><button class="more-link" id="trip-share" type="button">Share this journey</button></div>
   </section>
 
   <section class="tile" id="t-lines" hidden>
@@ -361,7 +404,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
 
 <footer>
   <div class="wrap">
-    <p>Live data from Transport for London. Routes and times come from TfL’s Journey Planner and cover the Tube, Elizabeth line, Overground, DLR and trams. For a later day, the lines show planned closures; delays on the day show when you check nearer the time.</p>
+    <p>Live data from Transport for London. Routes and times come from TfL’s Journey Planner and cover the Tube, Elizabeth line, Overground, DLR and trams. For a later day, the lines show planned closures; delays on the day show when you check nearer the time. Fares are TfL’s estimate for an adult paying with contactless or Oyster. “Use my location” sends your position to TfL only, to find the nearest station, and this page doesn’t save it.</p>
     <p>How busy: TfL’s measure of how busy each station is, as a share of its busiest since July 2019. Under 40% is quiet, 40 to 70% busy and over 70% very busy.</p>
     <p><a href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener">TfL status</a><span class="sep">|</span><a href="https://tfl.gov.uk/plan-a-journey/" target="_blank" rel="noopener">TfL Journey Planner</a><span class="sep">|</span><a href="https://tfl.gov.uk/campaign/strikes" target="_blank" rel="noopener">TfL strikes</a></p>
   </div>
@@ -525,8 +568,9 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     S.when = w;
     $('w-now').setAttribute('aria-pressed', String(w === 'now'));
     $('w-later').setAttribute('aria-pressed', String(w === 'later'));
-    $('later').hidden = w !== 'later';
-    if (w === 'later' && !$('date').value) {
+    $('w-arrive').setAttribute('aria-pressed', String(w === 'arrive'));
+    $('later').hidden = w === 'now';
+    if (w !== 'now' && !$('date').value) {
       const l = london(), m = Math.ceil((l.mins + 1) / 15) * 15;
       $('date').value = m >= 1440 ? nextDay(l.iso) : l.iso;
       $('time').value = `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
@@ -535,7 +579,32 @@ footer .sep { margin: 0 8px; color: var(--rule); }
   }
   $('w-now').addEventListener('click', () => setWhen('now'));
   $('w-later').addEventListener('click', () => setWhen('later'));
+  $('w-arrive').addEventListener('click', () => setWhen('arrive'));
   $('swap').addEventListener('click', () => { const a = S.from, b = S.to, ta = $('from').value, tb = $('to').value; set('from', b); set('to', a); if (!b) $('from').value = tb; if (!a) $('to').value = ta; });
+
+  /* ---------- start from where I am ---------- */
+  $('near-me').addEventListener('click', async () => {
+    const b = $('near-me');
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = 'Finding you…'; note('');
+    try {
+      const pos = await new Promise((res, rej) => {
+        if (!('geolocation' in navigator)) { rej(new Error('nogeo')); return; }
+        navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 });
+      });
+      let r;
+      try { r = await tfl(`/StopPoint?lat=${pos.coords.latitude.toFixed(5)}&lon=${pos.coords.longitude.toFixed(5)}&stopTypes=NaptanMetroStation,NaptanRailStation&radius=1600&modes=${MODES}`, 20000); }
+      catch { note('Can’t reach TfL right now. Check your connection and try again.'); return; }
+      const near = (r && Array.isArray(r.stopPoints) ? r.stopPoints : []).filter((sp) => sp && sp.commonName && (sp.naptanId || sp.id))
+        .sort((x, y) => (Number.isFinite(x.distance) ? x.distance : 1e9) - (Number.isFinite(y.distance) ? y.distance : 1e9))[0];
+      if (!near) { note('No station within about a mile of you. Type one instead.'); return; }
+      combos.from.close();
+      set('from', { name: clean(near.commonName), ics: String(near.icsCode || ''), id: String(near.naptanId || near.id), tags: '' });
+      if (!S.to) $('to').focus();
+    } catch (e) {
+      note(e && e.code === 1 ? 'Your phone blocked location for this page. Allow it in Settings, or type a station.' : 'Couldn’t find where you are. Type a station instead.');
+    } finally { b.disabled = false; b.textContent = 'Use my location'; }
+  });
 
   /* ---------- recent journeys ---------- */
   function renderRecent() {
@@ -576,8 +645,8 @@ footer .sep { margin: 0 8px; color: var(--rule); }
       } catch { note('Can’t reach TfL right now. Check your connection and try again.'); return; }
     }
     if (point(S.from) === point(S.to)) { note('From and To are the same station.'); return; }
-    const when = S.when === 'later' && $('date').value && $('time').value ? { date: $('date').value, time: $('time').value } : null;
-    let q = `?mode=${MODES},walking&timeIs=Departing&journeyPreference=leasttime`;
+    const when = S.when !== 'now' && $('date').value && $('time').value ? { date: $('date').value, time: $('time').value, arrive: S.when === 'arrive' } : null;
+    let q = `?mode=${MODES},walking&timeIs=${when && when.arrive ? 'Arriving' : 'Departing'}&journeyPreference=leasttime`;
     if (when) q += `&date=${when.date.replace(/-/g, '')}&time=${when.time.replace(':', '')}`;
     setBusy(true);
     hero('loading');
@@ -585,6 +654,10 @@ footer .sep { margin: 0 8px; color: var(--rule); }
       const r = await tfl(`/Journey/JourneyResults/${encodeURIComponent(point(S.from))}/to/${encodeURIComponent(point(S.to))}${q}`, 25000);
       const journeys = (r && Array.isArray(r.journeys) ? r.journeys : []).filter((j) => Array.isArray(j.legs) && j.legs.length).slice(0, 5);
       if (!journeys.length) { S.res = null; render(); note('TfL found no journey between those stations at that time.'); return; }
+      if (when && when.arrive) { // arrive by: the journey that gets in closest to the time comes first, anything later goes last
+        const by = `${when.date}T${when.time}`, late = (j) => String(j.arrivalDateTime).slice(0, 16) > by;
+        journeys.sort((a, b) => late(a) - late(b) || (a.arrivalDateTime < b.arrivalDateTime ? 1 : a.arrivalDateTime > b.arrivalDateTime ? -1 : 0));
+      }
       S.res = { journeys, when, from: S.from, to: S.to, at: new Date() };
       S.pick = 0; S.status = null; S.plat = new Map();
       remember(S.from, S.to);
@@ -752,6 +825,35 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     const [cls, word] = level(usual);
     return `<span class="crowd ${cls}"><span><b>Usually ${word.toLowerCase()}</b> at ${hm(t)} · ${pct(usual)}</span></span>`;
   }
+  /* ---------- the fare, as TfL estimates it ---------- */
+  function fareText(j) {
+    const f = j && j.fare, pence = f && Number(f.totalCost);
+    if (!Number.isFinite(pence) || pence <= 0) return '';
+    const gbp = (p) => `£${(p / 100).toFixed(2)}`;
+    const one = Array.isArray(f.fares) && f.fares.length === 1 ? f.fares[0] : null;
+    const level = one ? String(one.chargeLevel || one.chargeProfileName || '').toLowerCase().replace(/off[\s-]*peak/, 'off-peak') : '';
+    const named = /^(peak|off-peak)$/.test(level) ? ` ${level}` : '';
+    let other = '';
+    if (named && Number(one.peak) > 0 && Number(one.offPeak) > 0 && Number(one.peak) !== Number(one.offPeak)) other = level === 'peak' ? `, ${gbp(Number(one.offPeak))} off-peak` : `, ${gbp(Number(one.peak))} at peak times`;
+    return `About ${gbp(pence)}${named}${other}`;
+  }
+  function shareText() { // the chosen journey as a short message
+    const res = S.res, j = res.journeys[S.pick];
+    const day = res.when && res.when.date !== london().iso ? `${dayName(res.when.date)}\n` : '';
+    const steps = ridesOf(j).map((leg) => `${lineOf(leg).name} to ${clean(leg.arrivalPoint && leg.arrivalPoint.commonName)}`);
+    const fare = fareText(j);
+    return `${res.from.name} to ${res.to.name}\n${day}Leave ${hm(j.startDateTime)}, arrive ${hm(j.arrivalDateTime)} (${j.duration} min, ${changesText(changesOf(j))})\n${steps.join(', then ')}${fare ? `\nFare: ${fare.charAt(0).toLowerCase()}${fare.slice(1)}` : ''}`;
+  }
+  $('trip-share').addEventListener('click', async () => {
+    if (!S.res) return;
+    const b = $('trip-share'), text = shareText();
+    const say = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = 'Share this journey'; }, 2600); };
+    const copy = async () => { try { await navigator.clipboard.writeText(text); say('Copied. Paste it into a message'); } catch { say('Sharing isn’t available here'); } };
+    if (!navigator.share) { copy(); return; }
+    try { await navigator.share({ title: `${S.res.from.name} to ${S.res.to.name}`, text }); }
+    catch (e) { if (!e || e.name !== 'AbortError') copy(); } // AbortError: the share sheet was closed
+  });
+
   /* ---------- hand the chosen journey to the Toilets tab (kept in this browser for a day) ---------- */
   function saveForToilets(res, j) {
     const RAIL = /^(tube|elizabeth-line|overground|london-overground|dlr|tram|national-rail)$/;
@@ -782,6 +884,9 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     $('trip-title').textContent = `${res.from.name} to ${res.to.name}`;
     const lines = [...new Set(ridesOf(j).map((l) => lineOf(l).name))];
     $('trip-lede').textContent = `${j.duration} minutes, ${changesText(changesOf(j))}. ${lines.join(', then ')}.`;
+    const fare = fareText(j);
+    $('trip-fare').hidden = !fare;
+    $('trip-fare').innerHTML = fare ? `<b>Fare.</b> ${esc(fare)}. Adult, with contactless or Oyster.` : '';
     let firstPt = true;
     $('trip').innerHTML = rows.map((r, i) => {
       if (r.type === 'pt') {
@@ -842,7 +947,7 @@ footer .sep { margin: 0 8px; color: var(--rule); }
     if (!res) return;
     $('opts').innerHTML = res.journeys.map((j, i) => {
       const lines = [...new Map(ridesOf(j).map((l) => lineOf(l)).map((l) => [l.id + l.name, l])).values()];
-      return `<li><button type="button" data-i="${i}" aria-pressed="${i === S.pick}"><span class="tt num">${esc(hm(j.startDateTime))}</span><span class="ls">${lines.map(linePill).join('')}</span><span class="dur num">${j.duration} min · ${changesText(changesOf(j))}</span></button></li>`;
+      return `<li><button type="button" data-i="${i}" aria-pressed="${i === S.pick}"><span class="tt num">${esc(hm(j.startDateTime))}–${esc(hm(j.arrivalDateTime))}</span><span class="ls">${lines.map(linePill).join('')}</span><span class="dur num">${j.duration} min · ${changesText(changesOf(j))}</span></button></li>`;
     }).join('');
   }
   $('opts').addEventListener('click', (e) => {

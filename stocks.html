@@ -17,7 +17,7 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
 <style>
   :root {
-    --bg: #06080c; --ink: #f3f5f8; --ink-2: #c3c9d4; --muted: #8a93a5; --faint: #5f6878;
+    --bg: #06080c; --ink: #f3f5f8; --ink-2: #c3c9d4; --muted: #98a1b2; --faint: #808a9c;
     --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.13);
     --gold: #d6b26e; --up: #46d39a; --up-soft: rgba(70, 211, 154, 0.12); --down: #ff7a85; --down-soft: rgba(255, 122, 133, 0.12);
     --amber: #f2c27b; --amber-soft: rgba(242, 194, 123, 0.1);
@@ -42,7 +42,7 @@
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .mark { width: 44px; height: 44px; flex: none; border-radius: 12px; background: linear-gradient(160deg, #141a24, #07090d); border: 1px solid rgba(214, 178, 110, 0.35); display: grid; place-items: center; }
   .mark svg { width: 26px; height: 26px; }
-  .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   h1 { margin: 3px 0 0; font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
   .refresh { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--ink-2); display: grid; place-items: center; cursor: pointer; padding: 0; touch-action: manipulation; }
   .refresh svg { width: 18px; height: 18px; }
@@ -53,21 +53,21 @@
   section { margin-top: 26px; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 2px 12px; }
   .head h2 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
-  .head h2 span { margin-left: 8px; font-family: inherit; font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-  .head .meta { font-size: 11.5px; color: var(--muted); }
+  .head h2 span { margin-left: 8px; font-family: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .head .meta { font-size: 13px; line-height: 1.45; color: var(--muted); }
   .card { position: relative; overflow: hidden; padding: 20px 18px 18px; border-radius: 22px; background: linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.018) 62%); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
   .card::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(380px 220px at 100% 0%, rgba(214, 178, 110, 0.09), transparent 70%); }
   .c-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .c-name { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-  .c-sub { margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--muted); }
-  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line-2); text-align: right; }
+  .c-sub { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line-2); text-align: right; }
   .chip i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: currentColor; }
   .chip.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(242, 194, 123, 0.28); }
   .chip.up, .chip.live { color: var(--up); background: var(--up-soft); border-color: rgba(70, 211, 154, 0.28); }
   .chip.live i { animation: ping 2.2s infinite; }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(70, 211, 154, 0.5); } 80%, 100% { box-shadow: 0 0 0 8px rgba(70, 211, 154, 0); } }
-  .c-foot { position: relative; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 11.5px; color: var(--faint); }
-  .c-foot a { color: var(--muted); text-underline-offset: 3px; }
+  .c-foot { position: relative; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 13px; line-height: 1.45; color: var(--faint); }
+  .c-foot a { color: var(--muted); text-underline-offset: 3px; padding-block: 14px; }
 
   /* Anthropic */
   .ant-chart { position: relative; height: 320px; margin-top: 14px; }
@@ -75,21 +75,21 @@
   .ant-chart iframe, .fx-live iframe { display: block; }
   /* the charts are light-scheme pages: matching their scheme keeps them see-through instead of white */
   .ant-chart, .fx-live { color-scheme: light; }
-  .wait { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px; text-align: center; font-size: 13px; color: var(--muted); pointer-events: none; }
+  .wait { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px; text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
   .facts { position: relative; display: grid; gap: 10px; margin-top: 16px; }
   .facts div { padding: 13px 15px; border-radius: 15px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); }
-  .facts small { display: block; margin-bottom: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .facts b { font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
-  .facts span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .facts small { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .facts b { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .facts span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
   .ant-miles { position: relative; margin-top: 20px; }
-  .rlabel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-bottom: 9px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .rlabel b { font-family: var(--display); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
-  .ant-miles .rlabel b { font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--faint); }
+  .rlabel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-bottom: 9px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .rlabel b { font-family: var(--display); font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+  .ant-miles .rlabel b { font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--faint); }
   .ant-miles ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .ant-miles li { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 11px 1px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .ant-miles li { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 11px 1px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
   .ant-miles li .d { grid-row: 1; grid-column: 1; font-family: var(--display); font-weight: 600; color: var(--ink); white-space: nowrap; }
-  .ant-miles li .d i { margin-left: 6px; font-family: inherit; font-style: normal; font-size: 11px; font-weight: 500; color: var(--muted); }
-  .ant-miles li .w { grid-row: 1; grid-column: 2; text-align: right; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .ant-miles li .d i { margin-left: 6px; font-family: inherit; font-style: normal; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .ant-miles li .w { grid-row: 1; grid-column: 2; text-align: right; font-size: 13px; color: var(--muted); white-space: nowrap; }
   .ant-miles li > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
   .ant-miles li.past { opacity: 0.45; }
   .ant-miles li.next { color: var(--ink); }
@@ -102,34 +102,38 @@
   .c-price { position: relative; margin: 16px 0 0; font-family: var(--display); font-size: 46px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
   .c-price .cur { font-size: 21px; font-weight: 500; color: var(--muted); vertical-align: 0.95em; margin-right: 4px; letter-spacing: 0; }
   .c-price .dec { font-size: 26px; color: var(--ink-2); letter-spacing: -0.02em; }
-  .c-move { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
-  .pct { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; font-weight: 700; font-size: 12px; }
+  .c-move { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .pct { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; font-weight: 700; font-size: 13px; }
   .pct.up { color: var(--up); background: var(--up-soft); } .pct.down { color: var(--down); background: var(--down-soft); }
   .rows { position: relative; margin-top: 20px; }
   .fx-range { position: relative; height: 4px; border-radius: 4px; background: linear-gradient(90deg, rgba(214, 178, 110, 0.15), rgba(214, 178, 110, 0.6)); }
   .fx-range .mk { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.5); }
-  .ends { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+  .ends { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
   .fx-live { position: relative; height: 170px; margin-top: 16px; }
   .col .c-foot { margin-top: auto; }
   .fx-form { position: relative; display: grid; gap: 12px; margin-top: 18px; }
-  .fx-form label { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
-  .fx-form label small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--faint); }
+  .fx-form label { display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); }
+  .fx-form label small { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); }
   .fx-in { display: flex; align-items: center; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, 0.35); }
   .fx-in:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(214, 178, 110, 0.16); }
-  .fx-in i { padding-left: 14px; font-style: normal; font-size: 14px; color: var(--muted); }
+  .fx-in i { padding-left: 14px; font-style: normal; font-size: 15px; color: var(--muted); }
   .fx-in input { flex: 1; min-width: 0; width: 100%; padding: 12px 14px 12px 8px; border: 0; outline: none; background: none; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
   .fx-out { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
   .fx-out div { padding: 14px 14px; border-radius: 15px; border: 1px solid rgba(214, 178, 110, 0.25); background: rgba(214, 178, 110, 0.06); }
-  .fx-out small { display: block; margin-bottom: 7px; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .fx-out small { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .fx-out b { display: block; font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
-  .fx-out span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
-  .fx-note { position: relative; margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.55; color: var(--faint); }
-  .linkish { margin-left: 4px; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .fx-out span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .fx-note { position: relative; margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; color: var(--faint); }
+  .linkish { margin: -14px 0 -14px 4px; padding: 14px 0; border: 0; background: none; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.6; color: var(--faint); }
+  footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--faint); }
 
+  .fx-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; font-size: 13px; color: var(--faint); }
+  .fx-quick button { position: relative; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(214, 178, 110, 0.35); background: rgba(214, 178, 110, 0.07); color: var(--gold); font: inherit; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; }
+  .fx-quick button::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 46px; transform: translateY(-50%); }
+  .fx-out .wide { grid-column: 1 / -1; }
   @media (min-width: 640px) {
-    .facts { grid-template-columns: repeat(3, 1fr); }
+    .facts { grid-template-columns: repeat(2, 1fr); }
     .fx-form label { grid-template-columns: 1fr 210px; align-items: center; }
   }
   @media (min-width: 860px) {
@@ -137,6 +141,7 @@
     h1 { font-size: 30px; }
     .card { padding: 26px 26px 22px; border-radius: 24px; }
     .ant-chart { height: 420px; }
+    .facts { grid-template-columns: repeat(4, 1fr); }
     .grid2 { grid-template-columns: 1fr 1fr; gap: 20px; }
     .c-price { font-size: 56px; }
     .fx-out b { font-size: 26px; }
@@ -158,6 +163,7 @@
     <button class="refresh" id="btn-refresh" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
   </header>
 
+  <main>
   <section id="ant-wrap">
     <div class="head"><h2>Anthropic<span>NASDAQ: ANT</span></h2><div class="meta num" id="ant-meta"></div></div>
     <article class="card">
@@ -170,6 +176,7 @@
         <div><small>IPO price</small><b class="num">$83.00 a share</b><span>set on Wed 18 Nov 2026</span></div>
         <div><small>First day</small><b class="num">Closed $97.17</b><span>opened $111.50, up 17% on the IPO price</span></div>
         <div><small>Next milestone</small><b id="ant-next-b">None set</b><span id="ant-next-s"></span></div>
+        <div><small>Your buy range</small><b class="num" id="ant-buy-b">$70 to $75</b><span>your phone alert goes off when the price is there</span></div>
       </div>
       <div class="ant-miles">
         <div class="rlabel"><span>Milestones</span><b>Dates marked "about" may move by a day or two</b></div>
@@ -203,15 +210,19 @@
           <label for="fx-zar"><span>Rands to convert</span><div class="fx-in"><i>R</i><input id="fx-zar" inputmode="decimal" autocomplete="off" value="10000"></div></label>
           <label for="fx-r"><span>Market rate<small>EasyFX costs are added for you</small></span><div class="fx-in"><i>R</i><input id="fx-r" inputmode="decimal" autocomplete="off"></div></label>
           <label for="fx-p"><span>Target price<small>per Anthropic share, in dollars</small></span><div class="fx-in"><i>$</i><input id="fx-p" inputmode="decimal" autocomplete="off" value="83"></div></label>
+          <div class="fx-quick" id="fx-quick"><span>Quick prices</span><button type="button" data-p="70">$70</button><button type="button" data-p="75">$75</button><button type="button" data-p="83">$83 IPO</button></div>
         </div>
         <div class="fx-out">
           <div><small>You'd get about</small><b class="num" id="fx-usd">—</b><span id="fx-usd-s"></span></div>
           <div><small>That buys about</small><b class="num" id="fx-sh">—</b><span id="fx-sh-s"></span></div>
+          <div class="wide"><small>In your buy range</small><b class="num" id="fx-rng">—</b><span id="fx-rng-s"></span></div>
         </div>
         <p class="fx-note">Estimate only. EasyFX adds about 2% to the market rate plus a 0.5% fee, and buying US shares costs about 0.64% with VAT. The app shows the exact amounts before you confirm. Dollars usually arrive one to two working days after you convert. Your figures are saved on this phone only.<button class="linkish" id="fx-reset" type="button">Use today's rate</button></p>
       </article>
     </div>
   </section>
+
+  </main>
 
   <footer>Share prices and charts come from TradingView. Exchange rates come from the European Central Bank each weekday afternoon. Milestone dates come from reports on Anthropic's filing. For information only.</footer>
 </div>
@@ -360,8 +371,9 @@
 
   const ANT_MILES = [
     { d: '2026-11-19', s: 'Listing day', t: 'Listing day: first trade on the Nasdaq.' },
+    { d: '2026-12-09', s: 'US interest rate decision', t: 'US Federal Reserve interest rate decision, at 19:00 UK time (21:00 SA).' },
     { d: '2026-12-14', about: true, s: 'Analysts start ratings', t: 'Analysts at the banks that ran the share sale usually start publishing ratings.' },
-    { d: '2026-12-16', about: true, s: 'First small unlock', t: 'First of four small unlocks: early investors can sell some of their shares.' },
+    { d: '2026-12-15', about: true, s: 'First small unlock', t: 'First of four small unlocks: early investors can start selling some of their shares.' },
     { d: '2027-01-06', about: true, s: 'Second small unlock', t: 'Second small unlock for early investors.' },
     { d: '2027-01-20', about: true, s: 'Third small unlock', t: 'Third small unlock for early investors.' },
     { d: '2027-02-03', about: true, s: 'Fourth small unlock', t: 'Fourth small unlock for early investors.' },
@@ -407,6 +419,7 @@
   const FX_WIDGET = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
   const FX_COST = 0.025;     // EasyFX: about 2% on the market rate plus a 0.5% fee
   const TRADE_COST = 0.0064; // US trades: 0.25% brokerage and 0.31% clearing and admin, plus 15% VAT
+  const BUY_LOW = 70, BUY_HIGH = 75; // his own buy range for Anthropic shares, the same one his phone alerts use
   let fx = store.get('st1.fx', null);
   let fxRateTouched = false;
   const rnd = (v, d = 2) => Number(v).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -483,9 +496,13 @@
     if (!zar || !rate) {
       $('fx-usd').textContent = '—'; $('fx-usd-s').textContent = 'Enter an amount and a rate';
       $('fx-sh').textContent = '—'; $('fx-sh-s').textContent = '';
+      $('fx-rng').textContent = '—'; $('fx-rng-s').textContent = '';
       return;
     }
     const usd = (zar / rate) * (1 - FX_COST);
+    const few = usd / (BUY_HIGH * (1 + TRADE_COST)), many = usd / (BUY_LOW * (1 + TRADE_COST));
+    $('fx-rng').textContent = `${rnd(few)} to ${rnd(many)} shares`;
+    $('fx-rng-s').textContent = `at $${BUY_HIGH} and $${BUY_LOW} a share, after trading costs. That's ${Math.floor(few) === Math.floor(many) ? Math.floor(few) : `${Math.floor(few)} to ${Math.floor(many)}`} whole ${Math.floor(many) === 1 ? 'share' : 'shares'}.`;
     $('fx-usd').textContent = `$${rnd(usd)}`;
     $('fx-usd-s').textContent = `R${rnd(zar, 0)} at R${rate.toFixed(4)}, less about ${rnd(FX_COST * 100, 1)}% EasyFX costs`;
     if (!price) { $('fx-sh').textContent = '—'; $('fx-sh-s').textContent = 'Enter a share price'; return; }
@@ -544,6 +561,8 @@
   }
 
   ['fx-zar', 'fx-p'].forEach((id) => $(id).addEventListener('input', calcFx));
+  $('fx-quick').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (!b) return; $('fx-p').value = b.dataset.p; calcFx(); });
+  $('ant-buy-b').textContent = `$${BUY_LOW} to $${BUY_HIGH}`;
   $('fx-r').addEventListener('input', () => { fxRateTouched = true; calcFx(); });
   $('fx-reset').addEventListener('click', () => { fxRateTouched = false; if (fx && Number.isFinite(fx.rate)) $('fx-r').value = fx.rate.toFixed(4); calcFx(); });
   $('btn-refresh').addEventListener('click', () => {
