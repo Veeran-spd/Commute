@@ -394,6 +394,12 @@ footer a { padding-block: 14px; }
 .fold-body { margin-top: 20px; }
 .fold-body > .lede:first-child { margin-top: 0; }
 @media (max-width: 734px) { .fold-title { font-size: 24px; line-height: 1.17; } }
+
+/* ---------- the way in to "Follow a train" ---------- */
+.plat-row { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; margin-top: 12px; }
+.plat-row .plat { margin: 0; }
+.plat-row .more-link { margin-block: -12px; white-space: nowrap; }
+.plat-row .more-link:hover { text-underline-offset: 0.16em; }
 </style>
 </head>
 <body>
@@ -435,7 +441,7 @@ footer a { padding-block: 14px; }
       <div class="kicker" id="k-home">To home</div>
       <h2>Tottenham Court Road</h2>
       <p class="lede">Northbound to Edgware via Hendon Central</p>
-      <p class="plat" id="plat-home">Platform 3</p>
+      <div class="plat-row"><p class="plat" id="plat-home">Platform 3</p><a class="more-link" href="follow.html#tcr" aria-label="Follow a train from Tottenham Court Road">Follow a train</a></div>
       <div class="slot"><p class="ok-note">Loading train times…</p></div>
       <div class="busy" id="busy-home"></div>
     </article>
@@ -443,7 +449,7 @@ footer a { padding-block: 14px; }
       <div class="kicker" id="k-wrr">To home</div>
       <h2>Warren Street</h2>
       <p class="lede">Northbound to Edgware via Hendon Central</p>
-      <p class="plat" id="plat-wrr">Platform 1</p>
+      <div class="plat-row"><p class="plat" id="plat-wrr">Platform 1</p><a class="more-link" href="follow.html#wrr" aria-label="Follow a train from Warren Street">Follow a train</a></div>
       <div class="slot"><p class="ok-note">Loading train times…</p></div>
       <div class="busy" id="busy-wrr"></div>
     </article>
@@ -507,7 +513,7 @@ footer a { padding-block: 14px; }
     <p>Live data from Transport for London. The page refreshes every minute while it’s open. The headline covers Hendon Central to Tottenham Court Road only, and problems elsewhere on the line are listed underneath.</p>
     <p>How busy: TfL’s measure of how busy each station is, as a share of its busiest since July 2019, updated every 5 minutes. Under 40% is quiet, 40 to 70% busy and over 70% very busy.</p>
 
-    <p><a href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener">TfL status</a><span class="sep">|</span><a href="https://tfl.gov.uk/campaign/strikes" target="_blank" rel="noopener">TfL strikes</a></p>
+    <p><a href="follow.html">Follow a train</a><span class="sep">|</span><a href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener">TfL status</a><span class="sep">|</span><a href="https://tfl.gov.uk/campaign/strikes" target="_blank" rel="noopener">TfL strikes</a></p>
   </div>
 </footer>
 

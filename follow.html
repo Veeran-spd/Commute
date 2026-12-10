@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Follow a train</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="Train">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22#48484a%22/%3E%3Cstop offset=%221%22 stop-color=%22#0b0b0c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22url(#g)%22/%3E%3Crect x=%2217%22 y=%229%22 width=%2230%22 height=%2237%22 rx=%229%22 fill=%22#fff%22/%3E%3Crect x=%2222%22 y=%2215%22 width=%2220%22 height=%2212%22 rx=%223.5%22 fill=%22#1d1d1f%22/%3E%3Ccircle cx=%2225.5%22 cy=%2237%22 r=%223.2%22 fill=%22#1d1d1f%22/%3E%3Ccircle cx=%2238.5%22 cy=%2237%22 r=%223.2%22 fill=%22#1d1d1f%22/%3E%3Cpath d=%22M24 55l5-8.5M40 55l-5-8.5%22 stroke=%22#fff%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFl0lEQVR4AaxXS0xUZxQ+wSZujBFNjJsmbgo1lhTdGGtNJjyGsaRNgVSoSYGWKAg0tS4QjFKCJjUpD5t007SmTUiEhiYtNAFTurMbRRmaopaELStAGMYNj3tOv/Pf+9+ZgXtRWkkO557Xd75z7j937mTRhr9YLFZbUnJqADIFWYNImMRi74TGtEbj0WhMMaai0VP9wK7Z0I58AtFodH9xcWzYceQHZq6EHIa8AqEwcRwnNKY1GhcRxTgswlXA/rGoqOSX0tLSbEvEECguLi5E8G8R510tFBEDvFlziN/mPz8uwu+vrKz9VVRU9LaSMATW1/ksGu93HCYkkDKHHaBfWvxVx5FmQyASiVSJiK4czQVN2WglAH/GxEePHqGysjKqqamm6uqPNumKinLKz88PrVc8xwxpNlYZiRRWZeE2NujEbtBBMYOEavE00549e6i3t4e6ur6i5uYm07i2tmaTbmpqpO7uLrp+/Rrt27fPr98CvyGL2TmYaq5NGSTEK1bNdPHi53TkSL5u7IXkxIm3qLGxwcNhTzueTredg1lofgAkTDBI5+bm0smT5rzQ8vIy3b7dTz09vYGiMc1RloWFhZST81ooLvri9soB3AJnJ7OYidO1klFbQRRQpa7uLLW2ttHNm18HisY0R3NVlLyuX3E2ahefd+oGwMRdDzP7jBmkGLbeSwVTicfjqraU9Jy9e/f6eO7Em/H1DICAQBwIQ1SnbBH2G66urvrXYRfpOWKeJ5l47uQpfBBQQxsHa2CE9Xqu3yUQjMvehkFAGSoBxrrY24CrBdOr2E7Hjh2zl6E6PUfA3p1Y8TgQHwQsQ8ZBZBAQiKvdh0aq161b39GNG1/ShQufBYrGNMdWuAQsHgfigwB7zDZqx/gVxALu3r2bzpz50DwX9NmwUTSmOTZfaxkHWbDJzdrFx6fAZaZJ7sTWFsNYsEYLuF2ttYLmmbiZ+HgOsJk0LEn+J4Fg3BSJjA3YNdkiPUDpBMbG/qDjx09QfX0Dra2t+QtZX183Po1pjg1oraRtIAjf24CYdWuC29zagu2IxcOXUTfNzs7S6OgdyKjvHxkZgX3HxLq6un2/YHuZeGz6WD/jo2g24E7K5vQLGKdsh2ZmZnzA06c/oF27dlFubg4VFBT4/kgkYnwa0xwbiMcnMIDiugeO/QNpbYfMBhhMGEGGVsaq2bPv3v2TFhcXDWZd3Sf0+PEUjY39bogYJ/7pyVefxjQHLlpaWqKHD+NmYgYue3gb8f0NsElKMbP206cL1N7+hWJuS65ebadEYsnfgMWzG7Z2FoOZ4F7p2tmQYBQJbocDUc00PDyMN6Fyun9/HKCJUCKJxLLJKS8vp6GhIb9+K3wQEKzJNnO1/eq0pNQeH39ACpyX9yZNT08bEh0dHdTZec1cP3nyD+Xl5SGnwpBwhwnHs3EQcPyJLdOtdG1tNQ5cLi0sLJiXk76+PnN96NDreEWrwdTbwwMBvqcTalN7QMJsfTdsaWkxE3d2duINKUnJ5DN/C5cutVB2drbZ6Ivgoc89PYSTbrIyZ38CBLGZTPvy5TZz+icmJqi/f8CPDwwMkPr0Y9jW1gq/eCR4Szz0ndQNfI9mDgwUsSlm72DqRqx/x44dVFVVZabXLVi/1erTYGVlpcGw/iCt+MyCnvxt1vz8/AMRBgltziDhgLWr4Te26pWVVbySf0rnztVTPD7p+0EeDRkbmKTz5xupqanJxKw/pTPx8Svsm7m5ubj5ZYTn+hU0mWdv8mDNpKseHBw0BMV8dBVUPNvGf/Zs67ea0/2z2OgVwp8hkEwm50U4B/KrNldR5qqt6O2w16r/axx1vxHJG5j+Gfqnfh0nEolFSBlI1OLzPyAij9BoHeIxdydI2e5kKTs4jrhiPALeTxji42Ry+T08ppe0ucq/AAAA//+huwBaAAAABklEQVQDAHW9xM1tRvrEAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>[hidden] { display: none !important; }
+
+/* Layout: an Apple-style single column (980px of content) on a soft grey ground: a translucent sticky bar,
+   one centred status headline, then quiet white tiles whose rows open for detail. */
+:root {
+  --ground: #f5f5f7;
+  --tile: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #636368;
+  --ink-3: #6e6e73;
+  --rule: #d2d2d7;
+  --fill: #e8e8ed;
+  --link: #0066cc;
+  --action: #0071e3;
+  --on-action: #ffffff;
+  --bar: rgba(245, 245, 247, 0.82);
+  --good: #1d7a36;   --good-tint: #e3f3e6;
+  --minor: #b25000;  --minor-tint: #fdf0e1;
+  --severe: #d70015; --severe-tint: #fde8ea;
+  --quiet: #636368;  --quiet-tint: #ececf0;
+  --northern: #1d1d1f; /* the Northern line is drawn in black on TfL's map */
+  --sport: #0066cc; --festival: #8944ab; --protest: #b25000; --works: #6e6e73;
+  --bus: #dc241f; /* London bus red, for route numbers */
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #000000; --tile: #1c1c1e; --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #8e8e93; --rule: #38383a; --fill: #2c2c2e;
+    --link: #2997ff; --action: #0071e3; --on-action: #ffffff; --bar: rgba(22, 22, 23, 0.82);
+    --good: #30d158; --good-tint: rgba(48, 209, 88, 0.16); --minor: #ff9f0a; --minor-tint: rgba(255, 159, 10, 0.16);
+    --severe: #ff453a; --severe-tint: rgba(255, 69, 58, 0.18); --quiet: #98989d; --quiet-tint: #2c2c2e;
+    --northern: #f5f5f7; --sport: #2997ff; --festival: #bf5af2; --protest: #ff9f0a; --works: #98989d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #000000; --tile: #1c1c1e; --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #8e8e93; --rule: #38383a; --fill: #2c2c2e;
+  --link: #2997ff; --action: #0071e3; --on-action: #ffffff; --bar: rgba(22, 22, 23, 0.82);
+  --good: #30d158; --good-tint: rgba(48, 209, 88, 0.16); --minor: #ff9f0a; --minor-tint: rgba(255, 159, 10, 0.16);
+  --severe: #ff453a; --severe-tint: rgba(255, 69, 58, 0.18); --quiet: #98989d; --quiet-tint: #2c2c2e;
+  --northern: #f5f5f7; --sport: #2997ff; --festival: #bf5af2; --protest: #ff9f0a; --works: #98989d;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font-family: var(--font-text); font-size: 17px; line-height: 1.47; letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-optical-sizing: auto;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; border-radius: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap {
+  width: 100%; max-width: 1024px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 735px) {
+  .wrap { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- translucent bar ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30;
+  background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+.bar .wrap { display: flex; align-items: center; gap: 20px; min-height: 52px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; color: var(--ink); }
+.brand svg { width: 28px; height: 28px; flex: none; display: block; }
+.brand b { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: 0.011em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-links { display: flex; align-items: center; gap: 20px; font-size: 12px; letter-spacing: -0.01em; }
+.bar-links a { color: var(--ink); opacity: 0.85; white-space: nowrap; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 28px; padding: 4px 14px;
+  border: 0; border-radius: 980px; background: var(--action); color: var(--on-action);
+  font-size: 12px; font-weight: 500; line-height: 1.33; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+}
+.pill:hover { filter: brightness(1.08); }
+.pill[disabled] { opacity: 0.6; cursor: default; filter: none; }
+.spin { width: 11px; height: 11px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--on-action) 35%, transparent); border-top-color: var(--on-action); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 734px) {
+  .bar .wrap { gap: 14px; }
+  .brand b { font-size: 19px; }
+  .bar-links { gap: 14px; }
+}
+@media (max-width: 480px) { .bar .long { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { text-align: center; padding-block: 56px 48px; }
+.glyph { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: var(--quiet); color: var(--on-action); }
+.glyph svg { width: 30px; height: 30px; display: block; }
+.glyph.good { background: var(--good); } .glyph.minor { background: var(--minor); } .glyph.severe { background: var(--severe); }
+.eyebrow { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.24; color: var(--ink-2); letter-spacing: -0.012em; }
+.eyebrow.severe { color: var(--severe); } .eyebrow.minor { color: var(--minor); } .eyebrow.good { color: var(--good); }
+.headline {
+  margin: 8px 0 0; font-family: var(--font-display); font-size: 64px; line-height: 1.06; font-weight: 600;
+  letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: break-word;
+}
+.subhead { margin: 16px auto 0; max-width: 32em; font-size: 21px; line-height: 1.38; letter-spacing: 0.004em; text-wrap: balance; }
+.detail { margin: 12px auto 0; max-width: 38em; font-size: 17px; line-height: 1.47; color: var(--ink-2); text-wrap: pretty; }
+.tag { display: inline-flex; align-items: center; margin-top: 20px; padding: 5px 13px; border-radius: 980px; font-size: 14px; font-weight: 600; background: var(--quiet-tint); color: var(--quiet); }
+.tag.minor { background: var(--minor-tint); color: var(--minor); } .tag.severe { background: var(--severe-tint); color: var(--severe); } .tag.good { background: var(--good-tint); color: var(--good); }
+.cta { margin-top: 24px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 30px; font-size: 17px; }
+.cta a::after, .more-link::after { content: "\203A"; display: inline-block; margin-left: 0.28em; transform: scale(1.25) translateY(-0.02em); }
+.meta { margin: 20px 0 0; font-size: 12px; line-height: 1.33; color: var(--ink-3); letter-spacing: -0.01em; }
+@media (max-width: 734px) {
+  .hero { padding-block: 36px 32px; }
+  .glyph { width: 48px; height: 48px; margin-bottom: 14px; }
+  .glyph svg { width: 26px; height: 26px; }
+  .eyebrow { font-size: 15px; }
+  .headline { font-size: 44px; line-height: 1.08; }
+  .subhead { font-size: 19px; line-height: 1.42; }
+  .detail { font-size: 16px; }
+}
+
+/* ---------- tiles ---------- */
+main.wrap { display: grid; gap: 12px; }
+.row2, .row3 { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row3.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .row3.n1 { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 734px) { .row2, .row3, .row3.n2 { grid-template-columns: minmax(0, 1fr); } }
+.tile { background: var(--tile); border-radius: 18px; padding: 30px 32px 32px; min-width: 0; }
+.kicker { font-size: 14px; font-weight: 600; line-height: 1.29; color: var(--ink-2); letter-spacing: -0.01em; }
+.kicker .now { color: var(--link); }
+.tile h2 { margin: 3px 0 0; font-family: var(--font-display); font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: 0.007em; text-wrap: balance; }
+.lede { margin: 6px 0 0; font-size: 14px; line-height: 1.43; color: var(--ink-2); }
+.ok-note { margin: 20px 0 0; font-size: 15px; line-height: 1.47; color: var(--ink-2); }
+.more-link { display: inline-block; margin-top: 14px; padding: 0; border: 0; background: none; color: var(--link); font-size: 14px; cursor: pointer; }
+.more-link:hover { text-decoration: underline; }
+@media (max-width: 734px) {
+  .tile { padding: 24px 22px 26px; }
+  .tile h2 { font-size: 24px; line-height: 1.17; }
+}
+
+/* ---------- rows that open for detail ---------- */
+.rows { margin-top: 14px; }
+.ev { border-top: 1px solid var(--rule); }
+.ev:first-child { border-top: 0; }
+.ev > summary {
+  list-style: none; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 14px 0; cursor: pointer; border-radius: 10px;
+}
+.ev > summary::-webkit-details-marker { display: none; }
+.when-d { text-align: center; line-height: 1.1; }
+.when-d b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: 0.004em; }
+.when-d b.now { font-size: 17px; color: var(--link); }
+.when-d span { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.what { min-width: 0; }
+.what b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.016em; }
+.what span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.what .one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.what .hit { font-weight: 600; } .what .hit.severe { color: var(--severe); } .what .hit.minor { color: var(--minor); } .what .hit.quiet { color: var(--ink-2); font-weight: 400; }
+.side { display: flex; align-items: center; gap: 12px; }
+.chev { width: 9px; height: 9px; margin: 0 4px 4px 2px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform 0.2s ease, margin 0.2s ease; }
+.ev[open] > summary .chev { transform: rotate(225deg); margin-bottom: -3px; }
+.more { padding: 0 0 18px 68px; font-size: 15px; line-height: 1.47; color: var(--ink-2); }
+.more p { margin: 0 0 8px; max-width: 62ch; }
+.more b { color: var(--ink); font-weight: 600; }
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 980px; font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--quiet-tint); color: var(--ink-2); }
+.badge.severe { background: var(--severe-tint); color: var(--severe); } .badge.minor { background: var(--minor-tint); color: var(--minor); }
+.type { font-style: normal; font-weight: 600; }
+.type.strike { color: var(--severe); } .type.protest { color: var(--protest); } .type.sport { color: var(--sport); } .type.festival { color: var(--festival); } .type.works { color: var(--works); }
+@media (max-width: 734px) {
+  .ev > summary { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 12px; }
+  .when-d b { font-size: 21px; }
+  .more { padding-left: 54px; }
+  .side .badge { display: none; }
+}
+
+/* ---------- footer ---------- */
+footer { padding-block: 26px 48px; font-size: 12px; line-height: 1.5; color: var(--ink-3); letter-spacing: -0.01em; }
+footer p { margin: 0 0 8px; max-width: 80ch; }
+footer a { color: var(--ink-2); }
+footer .sep { margin: 0 8px; color: var(--rule); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.subhead span { display: block; }
+
+/* ---------- the rest of the line ---------- */
+.others { margin: 18px auto 0; max-width: 36em; font-size: 15px; line-height: 1.47; color: var(--ink-2); text-wrap: pretty; }
+.others span { display: block; }
+.others span + span { margin-top: 6px; }
+.others b { font-weight: 600; color: var(--ink); }
+.others .near b { color: var(--minor); }
+
+/* ---------- next trains ---------- */
+.train.first { order: -1; }
+.train { display: flex; flex-direction: column; }
+.train .slot { margin-top: auto; } /* keeps the times level across the three tiles */
+.train .next { display: flex; align-items: flex-end; gap: 16px; margin-top: 24px; }
+.train .big { font-family: var(--font-display); font-size: 56px; line-height: 0.95; font-weight: 600; letter-spacing: -0.01em; }
+.train .big small { margin-left: 4px; font-family: var(--font-text); font-size: 21px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+.train .big.due { color: var(--good); }
+.train .dest { min-width: 0; padding-bottom: 2px; }
+.train .dest b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.train .dest span { display: block; font-size: 14px; color: var(--ink-2); }
+.train .where { margin: 10px 0 0; font-size: 14px; color: var(--ink-3); }
+.train .then { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+.train .then b { color: var(--ink); font-weight: 600; }
+.plat { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; margin: 12px 0 0; padding: 4px 12px 4px 10px; border-radius: 980px; background: var(--fill); font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.plat::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--northern); }
+.busy { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.43; color: var(--ink-2); }
+.busy:empty { display: none; }
+.busy .lvl { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
+.busy .lvl::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--quiet); }
+.busy .lvl.l-quiet::before { background: var(--good); } .busy .lvl.l-busy::before { background: var(--minor); } .busy .lvl.l-very::before { background: var(--severe); }
+.busy .pct { margin-left: 4px; color: var(--ink-2); }
+.busy p { margin: 3px 0 0; }
+
+/* ---------- live boards (iPhone version) ---------- */
+.boards { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.board { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 14px; background: var(--ground); color: var(--ink); }
+.board:hover { text-decoration: none; filter: brightness(0.98); }
+.board b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.board span { display: block; font-size: 14px; color: var(--ink-2); }
+.board::after { content: "\203A"; font-size: 26px; line-height: 1; color: var(--ink-3); }
+.bcard { display: flex; flex-direction: column; min-width: 0; border-radius: 14px; background: var(--ground); }
+.bcard .board { background: none; }
+.bcard .busy { margin: 0 18px 16px; }
+@media (max-width: 734px) { .boards { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- route ---------- */
+.route { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); position: relative; }
+.route::before { content: ""; position: absolute; left: calc(100% / 24); right: calc(100% / 24); top: 6px; height: 4px; border-radius: 2px; background: var(--northern); }
+.route li { position: relative; text-align: center; padding: 0 2px; min-width: 0; }
+.route .pt { position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; background: var(--tile); border: 4px solid var(--northern); }
+.route .end .pt { background: var(--northern); }
+.route .issue .pt { border-color: var(--minor); background: var(--tile); }
+.route .closed .pt { border-color: var(--severe); background: var(--severe); }
+.route .nm { display: block; margin-top: 10px; font-size: 12px; line-height: 1.25; color: var(--ink-2); overflow-wrap: break-word; }
+.route .end .nm { color: var(--ink); font-weight: 600; }
+.route .issue .nm { color: var(--minor); font-weight: 600; } .route .closed .nm { color: var(--severe); font-weight: 600; }
+.issues { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.issues li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 12px; font-size: 15px; line-height: 1.47; color: var(--ink-2); }
+.issues .dot { width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--minor); }
+.issues .dot.severe { background: var(--severe); }
+.issues b { color: var(--ink); font-weight: 600; }
+.route-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.route-key .k { display: inline-flex; align-items: center; gap: 8px; }
+.route-key .k::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; }
+.route-key .issue::before { border: 3px solid var(--minor); background: var(--tile); }
+.route-key .closed::before { background: var(--severe); }
+@media (max-width: 734px) {
+  .route { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+  .route::before { left: 6px; right: auto; top: 15px; bottom: 15px; width: 4px; height: auto; }
+  .route li { display: flex; align-items: center; gap: 14px; padding: 4px 0; text-align: left; }
+  .route .pt { margin: 0; flex: none; }
+  .route .nm { margin: 0; font-size: 15px; line-height: 1.45; }
+}
+
+/* ---------- by bus ---------- */
+.bus-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--fill); }
+.seg button { --tab: #008198; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 14px; border-radius: 7px; font-size: 14px; line-height: 1.3; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.seg button::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--tab); }
+.seg button[aria-pressed="true"] { background: var(--tab); color: #ffffff; font-weight: 600; }
+.seg button[aria-pressed="true"]::before { background: #ffffff; }
+@media (max-width: 480px) { .seg button::before { display: none; } }
+.steps { list-style: none; margin: 24px 0 0; padding: 0; }
+.steps li { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; padding-bottom: 22px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; border-radius: 1px; background: var(--rule); }
+.steps li.walk::before { width: 0; background: none; border-left: 2px dotted var(--ink-3); }
+.steps li:last-child::before { display: none; }
+.ico { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--ink-2); }
+.ico svg { width: 17px; height: 17px; display: block; }
+.ico.bus { background: var(--bus); color: var(--on-action); }
+.step-main { min-width: 0; padding-top: 3px; }
+.step-main b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.step-main > span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.43; color: var(--ink-2); }
+.stop-link { display: block; color: var(--ink); }
+.stop-link:hover { text-decoration: none; }
+.stop-link:hover b { text-decoration: underline; text-underline-offset: 0.15em; }
+.stop-link .nw { white-space: nowrap; }
+.stop-link svg { display: inline-block; width: 16px; height: 16px; margin-left: 7px; vertical-align: -2px; color: var(--link); }
+.routes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.route-no { display: inline-block; min-width: 32px; padding: 1px 6px; border-radius: 5px; background: var(--bus); color: var(--on-action); font-size: 13px; font-weight: 700; line-height: 1.45; text-align: center; letter-spacing: 0; }
+.eta { padding-top: 3px; text-align: right; font-size: 14px; line-height: 1.6; color: var(--ink-2); white-space: nowrap; }
+.eta b { font-size: 17px; font-weight: 600; color: var(--ink); }
+.eta small { margin-left: 3px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.eta .sep { margin: 0 7px; color: var(--rule); }
+.bus-note { margin: 24px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.43; color: var(--ink-2); }
+@media (max-width: 734px) {
+  .steps li { grid-template-columns: 30px minmax(0, 1fr); }
+  .eta { grid-column: 2; padding-top: 0; text-align: left; }
+}
+
+/* ---------- log ---------- */
+.log { list-style: none; margin: 16px 0 0; padding: 0; }
+.log li { display: grid; grid-template-columns: 50px 8px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.4; }
+.log li:first-child { border-top: 0; }
+.log time { color: var(--ink-2); }
+.log .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--quiet); align-self: center; }
+.log .dot.good { background: var(--good); } .log .dot.minor { background: var(--minor); } .log .dot.severe { background: var(--severe); }
+.log .txt { min-width: 0; } .log .txt b { font-weight: 600; } .log .txt span { color: var(--ink-2); }
+.log .none { display: block; color: var(--ink-2); }
+
+.pages { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--fill); }
+.pages a { --tab: #008198; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 7px; font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+.pages a[href="journeys.html"] { --tab: #564ade; } .pages a[href="events.html"] { --tab: #e7124d; } .pages a[href="toilets.html"] { --tab: #0066cc; } /* Apple teal, indigo and pink (higher-contrast shades) */
+.pages a::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--tab); }
+.pages a:hover { text-decoration: none; }
+.pages a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.pages a:active { opacity: 0.85; }
+@view-transition { navigation: auto; }
+.pages a[aria-current="page"] { background: var(--tab); color: #ffffff; font-weight: 600; }
+.pages a[aria-current="page"]::before { background: #ffffff; }
+@media (max-width: 480px) { .pages a { padding: 5px 9px; font-size: 13px; } .pages a::before { display: none; } }
+@media (max-width: 374px) { .brand svg { display: none; } .pages a { padding: 5px 8px; } }
+
+/* four tabs on small phones: a little less padding, the same on every page so the tabs never jump */
+@media (max-width: 400px) { .pages a { padding: 5px 8px; } }
+@media (max-width: 374px) { .pages a { padding: 5px 6px; } }
+/* narrow phones: Refresh becomes a round icon button so it never covers the tabs */
+@media (max-width: 480px) {
+  #btn-act { width: 30px; min-width: 30px; height: 30px; min-height: 30px; padding: 0; gap: 0; border-radius: 50%; font-size: 0; }
+  #btn-act::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.5-5.8'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.5-5.8'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #btn-act:disabled::before { display: none; }
+}
+
+/* ---------- tune-up, December 2026 ---------- */
+/* Bigger tap areas: what you see stays the same size, the area that takes a tap grows to about 44px. */
+.pages a, .seg button, .chip, .recent button, #btn-act { position: relative; }
+.pages a::after, .seg button::after, .chip::after, .recent button::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 46px; transform: translateY(-50%); }
+#btn-act::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: 46px; transform: translate(-50%, -50%); }
+.more-link { position: relative; z-index: 1; padding-block: 12px; margin-top: 2px; margin-bottom: -12px; }
+.cta a { padding-block: 10px; margin-block: -10px; }
+.swap { position: relative; z-index: 1; padding: 12px 8px; margin: -12px -8px; }
+.stop-link { position: relative; z-index: 1; padding-block: 11px; margin-block: -11px; }
+footer a { padding-block: 14px; }
+/* Red badge text on its own tint in dark mode. */
+:root { --severe-ink: #d70015; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --severe-ink: #ff6961; } }
+:root[data-theme="dark"] { --severe-ink: #ff6961; }
+.badge.severe, .tag.severe { color: var(--severe-ink); }
+/* A smaller header on phones, so the page's first tile is on the first screen. */
+@media (max-width: 734px) {
+  .hero { padding-block: 22px 22px; }
+  .glyph { width: 40px; height: 40px; margin-bottom: 10px; }
+  .glyph svg { width: 22px; height: 22px; }
+  .headline { margin-top: 6px; font-size: 34px; line-height: 1.1; }
+  .subhead { margin-top: 10px; font-size: 17px; line-height: 1.4; }
+  .detail { margin-top: 8px; font-size: 15px; }
+  .tag { margin-top: 12px; }
+  .cta { margin-top: 14px; font-size: 15px; }
+  .meta { margin-top: 12px; }
+}
+
+/* ---------- commute tune-up ---------- */
+.subhead .narrow-only, .eyebrow .narrow-only { display: none; }
+@media (max-width: 734px) {
+  .subhead .wide-only, .eyebrow .wide-only { display: none; }
+  .subhead .narrow-only { display: block; }
+  .eyebrow .narrow-only { display: inline; }
+  .hero { padding-bottom: 16px; }
+}
+/* tiles that fold away when all is well */
+.fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold[open] > summary .chev { transform: rotate(225deg); margin-bottom: -3px; }
+.tile .fold-h { margin: 0; min-width: 0; font-family: var(--font-text); font-size: 17px; line-height: 1.47; font-weight: 400; letter-spacing: -0.012em; }
+.fold-h .kicker, .fold-h .fold-title, .fold-h .lede { display: block; }
+.fold-title { margin-top: 3px; font-family: var(--font-display); font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: 0.007em; color: var(--ink); text-wrap: balance; }
+.fold-h .lede.warn { color: var(--minor); font-weight: 600; }
+.fold-body { margin-top: 20px; }
+.fold-body > .lede:first-child { margin-top: 0; }
+@media (max-width: 734px) { .fold-title { font-size: 24px; line-height: 1.17; } }
+
+/* ---------- the way in to "Follow a train" ---------- */
+.plat-row { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; margin-top: 12px; }
+.plat-row .plat { margin: 0; }
+.plat-row .more-link { margin-block: -12px; white-space: nowrap; }
+.plat-row .more-link:hover { text-underline-offset: 0.16em; }
+
+/* ---------- follow a train ---------- */
+/* The page has one dark card (the "stage") that carries the live answer: when to leave and where the train is.
+   It is dark in both themes, the Northern line's black, so its inks are fixed and only its ground shifts a little. */
+:root {
+  --stage-a: #2e2e31; --stage-b: #101011; --stage-edge: rgba(255, 255, 255, 0);
+  --stage-ink: #f5f5f7; --stage-ink-2: #aeaeb2; --stage-rule: rgba(255, 255, 255, 0.16); --stage-fill: rgba(255, 255, 255, 0.13);
+  --stage-good: #30d158; --stage-minor: #ffb340; --stage-severe: #ff6961;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --stage-a: #2a2a2d; --stage-b: #161618; --stage-edge: rgba(255, 255, 255, 0.1); }
+}
+:root[data-theme="dark"] { --stage-a: #2a2a2d; --stage-b: #161618; --stage-edge: rgba(255, 255, 255, 0.1); }
+
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+main.wrap { padding-top: 14px; }
+.col-b { display: contents; }
+
+.stage {
+  position: relative; min-width: 0; border-radius: 22px; padding: 18px 22px 24px; color: var(--stage-ink);
+  background: radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%), linear-gradient(158deg, var(--stage-a), var(--stage-b));
+  box-shadow: inset 0 0 0 1px var(--stage-edge); transition: box-shadow 0.4s ease;
+}
+/* the card's edge takes the colour of the moment: amber in the last five minutes, red when it is time to go */
+.stage[data-tone="minor"] { box-shadow: inset 0 0 0 1.5px rgba(255, 179, 64, 0.55); }
+.stage[data-tone="severe"] { box-shadow: inset 0 0 0 1.5px rgba(255, 105, 97, 0.6); }
+.stage[data-mode="in"] { box-shadow: inset 0 0 0 1.5px rgba(48, 209, 88, 0.5); }
+.stage :focus-visible { outline-color: var(--stage-ink); }
+.stage:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; border-radius: 22px; }
+.st-bar { display: flex; align-items: center; gap: 12px; min-height: 30px; }
+.live, .st-stop {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 13px 4px 11px; border: 0; border-radius: 980px;
+  background: var(--stage-fill); color: var(--stage-ink); font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0.01em; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.live::after, .st-stop::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: 46px; transform: translate(-50%, -50%); }
+.st-stop { margin-left: auto; padding-inline: 14px; }
+.live .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--stage-ink-2); }
+.live.on .dot { background: var(--stage-good); animation: livedot 2s ease-out infinite; }
+.live.warn { color: var(--stage-minor); }
+.live.warn .dot { background: var(--stage-minor); }
+@keyframes livedot { 0% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(48, 209, 88, 0); } }
+.clock { margin-right: auto; font-size: 13px; font-weight: 500; line-height: 1.3; letter-spacing: 0.02em; color: var(--stage-ink-2); }
+
+.st-title { margin: 22px 0 0; font-family: var(--font-display); font-size: 40px; line-height: 1.08; font-weight: 600; letter-spacing: -0.014em; text-wrap: balance; }
+.st-eyebrow { margin: 20px 0 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.012em; }
+.st-id { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: var(--stage-ink-2); }
+.st-lead { margin: 20px 0 0; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0.09em; text-transform: uppercase; color: var(--stage-ink-2); }
+.st-big { margin: 0; font-family: var(--font-display); font-size: clamp(76px, 22vw, 104px); line-height: 1; font-weight: 600; letter-spacing: -0.035em; }
+.st-big small { margin-left: 0.2em; font-family: var(--font-text); font-size: 0.3em; font-weight: 500; letter-spacing: 0; color: var(--stage-ink-2); }
+.st-big.words { margin-top: 20px; font-size: clamp(42px, 12vw, 56px); line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.stage[data-tone="minor"] .st-big, .stage[data-tone="minor"] .st-big small { color: var(--stage-minor); }
+.stage[data-tone="severe"] .st-big { color: var(--stage-severe); }
+.stage[data-tone="good"] .st-big { color: var(--stage-good); }
+.st-tag { display: table; margin: 12px 0 0; padding: 5px 13px; border-radius: 980px; background: rgba(255, 105, 97, 0.2); color: var(--stage-severe); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.st-sub { margin: 12px 0 0; max-width: 34em; font-size: 17px; line-height: 1.45; color: var(--stage-ink); text-wrap: pretty; }
+.stage[data-mode="idle"] .st-sub { color: var(--stage-ink-2); }
+.st-detail { margin: 8px 0 0; max-width: 36em; font-size: 15px; line-height: 1.45; color: var(--stage-ink-2); text-wrap: pretty; }
+.st-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--stage-rule); }
+.stat small { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--stage-ink-2); }
+.stat b { display: block; margin-top: 1px; font-family: var(--font-display); font-size: 32px; line-height: 1.12; font-weight: 600; letter-spacing: -0.012em; }
+.stat b i { font-family: var(--font-text); font-size: 14px; font-style: normal; font-weight: 500; letter-spacing: 0; color: var(--stage-ink-2); }
+.stat span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--stage-ink-2); }
+.mini { margin-top: 18px; --p: 0; --x: 0px; }
+.mini-rail { position: relative; height: 22px; }
+.mini-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: var(--stage-rule); }
+.mini-fill { position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: var(--stage-ink); transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform 1s linear; }
+.mini-tick { position: absolute; top: 8px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--stage-ink-2); box-shadow: 0 0 0 2px var(--stage-b); }
+.mini-tick.end { top: 6px; width: 10px; height: 10px; margin-left: -5px; background: var(--stage-b); box-shadow: 0 0 0 2px var(--stage-ink); }
+.mini-tick.past { background: var(--stage-ink); }
+.mini-train { position: absolute; left: 0; top: 2px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--stage-ink); box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.32); transform: translateX(var(--x)); transition: transform 1s linear; }
+.mini-now { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--stage-ink); text-wrap: pretty; }
+.stage[data-mode="idle"] .mini { margin-top: 22px; }
+.stage[data-mode="idle"] .mini-train, .stage[data-mode="idle"] .mini-fill { display: none; }
+.stage[data-mode="idle"] .mini-now { font-size: 14px; color: var(--stage-ink-2); }
+.st-meta { margin: 14px 0 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--stage-minor); }
+.st-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.sbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 22px; border: 0; border-radius: 980px; background: var(--stage-ink); color: #1d1d1f; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sbtn:hover, .live:hover, .st-stop:hover { filter: brightness(1.12); }
+
+/* ---------- the line, stop by stop ---------- */
+.line-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; min-height: 34px; }
+.line-top .chip { margin-left: auto; }
+.tile .line-h { margin: 0; font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1.29; letter-spacing: -0.01em; color: var(--ink-2); }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 4px 13px; border: 0; border-radius: 980px; background: var(--fill); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.chip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 46px; transform: translateY(-50%); }
+.chip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.chip[aria-pressed="true"] { background: var(--good-tint); color: var(--good); }
+.chip[aria-pressed="true"]::before { background: var(--good); }
+.line { position: relative; margin-top: 16px; --y0: 0px; --h: 0px; --yp: 0px; --hp: 0px; --ty: 0px; --f: 0; }
+.stops { list-style: none; margin: 0; padding: 0; }
+.stops li { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; min-height: 58px; padding: 6px 0; }
+.stops li::before { content: ""; position: relative; z-index: 2; justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--tile); border: 4px solid var(--rule); }
+.stops li.done::before { border-color: var(--northern); background: var(--northern); }
+.stops li.next::before, .stops li.here::before { border-color: var(--northern); }
+.stops li.end::before { width: 22px; height: 22px; border-width: 5px; border-color: var(--northern); }
+.rail { position: absolute; z-index: 1; left: 9px; top: var(--y0); width: 6px; height: var(--h); border-radius: 3px; background: var(--rule); overflow: hidden; }
+.rail .fill { position: absolute; inset: 0; background: var(--northern); transform-origin: 50% 0; transform: scaleY(var(--f)); transition: transform 1s linear; }
+.pre-rail { position: absolute; z-index: 1; left: 11px; top: var(--yp); width: 2px; height: var(--hp); background: repeating-linear-gradient(to bottom, var(--ink-3) 0 4px, transparent 4px 9px); }
+.train {
+  position: absolute; z-index: 3; left: 12px; top: 0; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--northern); color: var(--tile); box-shadow: 0 0 0 3px var(--tile), 0 2px 8px rgba(0, 0, 0, 0.28);
+  transform: translateY(var(--ty)); transition: transform 1s linear;
+}
+.train svg { width: 18px; height: 18px; display: block; }
+.train::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; animation: halo 2s ease-out infinite; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--good) 0%, transparent); } }
+.line.still .train::after { animation: none; }
+.line[data-snap] .train, .line[data-snap] .rail .fill { transition: none; }
+.stops .nm { min-width: 0; }
+.stops .nm b { display: block; font-size: 17px; font-weight: 400; line-height: 1.3; letter-spacing: -0.014em; overflow-wrap: break-word; }
+.stops .nm small { display: block; margin-top: 1px; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--link); }
+.stops .done .nm b { color: var(--ink-2); }
+.stops .here .nm b, .stops .next .nm b, .stops .end .nm b { font-weight: 600; }
+.stops .tm { font-size: 15px; line-height: 1.3; color: var(--ink-2); text-align: right; white-space: nowrap; }
+.stops .next .tm, .stops .here .tm { color: var(--ink); font-weight: 600; }
+.stops .end .tm { font-size: 17px; font-weight: 600; color: var(--ink); }
+.ahead { margin: 0 0 4px 38px; padding: 2px 0 14px; min-height: 56px; font-size: 15px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.ahead b { display: block; color: var(--ink); font-weight: 600; }
+.line-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+
+/* ---------- picking a train ---------- */
+.tile h3.sub { margin: 26px 0 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.016em; }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 18px; padding: 6px 6px 6px 16px; border-radius: 16px; background: var(--ground); }
+.field label { font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+.field select {
+  -webkit-appearance: none; appearance: none; min-width: 0; max-width: 64%; min-height: 46px; padding: 8px 38px 8px 14px; border: 0; border-radius: 11px;
+  background: var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+  color: var(--ink); font: inherit; font-size: 17px; font-weight: 600; text-overflow: ellipsis; cursor: pointer;
+}
+.picks { margin-top: 10px; display: grid; gap: 8px; }
+.pick {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 28px; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 12px 12px 16px;
+  border: 0; border-radius: 16px; background: var(--ground); color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+.pick:hover { filter: brightness(0.97); }
+.pick:active { transform: scale(0.985); }
+.pk-time small { display: block; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--ink-2); }
+.pk-time b { display: block; font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: -0.006em; }
+.pk-main { min-width: 0; }
+.pk-main b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.016em; }
+.pk-main span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.pick .go { justify-self: end; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tile); color: var(--link); font-size: 20px; font-weight: 600; line-height: 1; }
+.pick .go::before { content: "\203A"; transform: translateY(-1px); }
+.picks .none { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--ground); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+/* ---------- minutes to the station ---------- */
+.stepper { display: inline-flex; align-items: center; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 16px; background: var(--fill); }
+.stepper button { width: 52px; height: 46px; border: 0; border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 26px; font-weight: 500; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.stepper button:disabled { opacity: 0.4; cursor: default; }
+.stepper output { min-width: 104px; padding: 0 6px; text-align: center; font-size: 19px; font-weight: 600; }
+.tile .after { margin: 14px 0 0; font-size: 14px; line-height: 1.43; color: var(--ink-2); }
+
+@media (max-width: 734px) {
+  .stage { padding: 16px 20px 22px; border-radius: 20px; }
+  .st-title { font-size: 34px; }
+  .pick { grid-template-columns: 68px minmax(0, 1fr) 28px; gap: 12px; padding: 12px 10px 12px 14px; }
+  .pk-time b { font-size: 23px; }
+}
+@media (max-width: 359px) {
+  .stage { padding-inline: 16px; }
+  .stat b { font-size: 28px; }
+  .field { flex-wrap: wrap; padding: 10px 6px 6px 6px; }
+  .field label { padding-left: 10px; }
+  .field select { max-width: 100%; width: 100%; }
+}
+
+/* two columns on a wide screen: the live card and the minutes on the left, the line or the list of trains on the right */
+@media (min-width: 900px) {
+  main.wrap { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; padding-top: 22px; }
+  .stage { grid-column: 1; grid-row: 1; }
+  #t-travel { grid-column: 1; grid-row: 2; }
+  .col-b { display: grid; gap: 12px; min-width: 0; grid-column: 2; grid-row: 1 / span 2; }
+  .stage { padding: 22px 28px 28px; }
+  .st-big { font-size: 112px; }
+  .st-big.words { font-size: 56px; }
+}
+
+/* one small link in the top bar: the same tap area as the website's tabs */
+.bar-links a { position: relative; }
+.bar-links a::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 46px; transform: translateY(-50%); }
+footer a { padding-block: 16px; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48484a"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gc)"/><rect x="17" y="9" width="30" height="37" rx="9" fill="#fff"/><rect x="22" y="15" width="20" height="12" rx="3.5" fill="#1d1d1f"/><circle cx="25.5" cy="37" r="3.2" fill="#1d1d1f"/><circle cx="38.5" cy="37" r="3.2" fill="#1d1d1f"/><path d="M24 55l5-8.5M40 55l-5-8.5" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg><b>Follow a train</b></div>
+    <nav class="bar-links" aria-label="Other pages"><a href="index.html">Commute</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+    <section class="stage" id="stage" data-mode="idle" aria-labelledby="title" tabindex="-1">
+      <div class="st-bar">
+        <button class="live" id="live" type="button"><span class="dot" aria-hidden="true"></span><span id="live-t">Starting</span></button>
+        <span class="clock num" id="clock" aria-hidden="true"></span>
+        <button class="st-stop" id="f-stop" type="button" aria-label="Stop following this train" hidden>Stop</button>
+      </div>
+      <h1 class="st-title" id="title">Follow a train</h1>
+      <p class="st-eyebrow num" id="eyebrow" hidden></p>
+      <p class="st-id num" id="ident" hidden><span id="f-title"></span><span class="sep" aria-hidden="true"> · </span><span id="f-lede"></span></p>
+      <p class="st-lead" id="lead" hidden></p>
+      <p class="st-big num" id="headline" hidden></p>
+      <p class="st-tag num" id="tag" hidden></p>
+      <p class="st-sub" id="subhead"></p>
+      <p class="st-detail num" id="detail" hidden></p>
+      <div class="st-stats" id="stats" hidden>
+        <div class="stat"><small>Leave at</small><b class="num" id="leave-at"></b><span class="num" id="leave-n"></span></div>
+        <div class="stat"><small>Train arrives</small><b class="num" id="arr-at"></b><span class="num" id="arr-n"></span></div>
+      </div>
+      <div class="mini" id="mini" hidden>
+        <div class="mini-rail" id="mini-rail" aria-hidden="true"><i class="mini-fill"></i><span id="mini-ticks"></span><i class="mini-train"></i></div>
+        <p class="mini-now" id="now-t"></p>
+      </div>
+      <p class="st-meta num" id="meta" hidden></p>
+      <div class="st-actions" id="actions" hidden>
+        <button class="sbtn" id="f-again" type="button">Follow another train</button>
+      </div>
+      <p class="vh" id="say" aria-live="polite"></p>
+    </section>
+
+  <div class="col-b">
+    <section class="tile" id="t-follow" hidden>
+      <div class="line-top">
+        <h2 class="line-h" id="f-kicker">Stop by stop</h2>
+        <button class="chip" id="f-awake" type="button" aria-pressed="false" hidden>Keep the screen on</button>
+      </div>
+      <div class="line" id="line">
+        <i class="pre-rail" aria-hidden="true"></i>
+        <i class="rail" aria-hidden="true"><i class="fill"></i></i>
+        <i class="train" id="train" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="13" height="14" rx="4"/><path d="M5.5 10.5h13M9.5 21l1.6-4M14.5 21l-1.6-4"/><path d="M9 14h.01M15 14h.01" stroke-width="2.8"/></svg></i>
+        <p class="ahead" id="f-ahead" hidden></p>
+        <ol class="stops" id="stops" aria-label="Stops on the way to Hendon Central"></ol>
+      </div>
+      <p class="line-note">Times at each stop are TfL’s. Between stops the train moves by the clock.</p>
+    </section>
+
+    <section class="tile" id="t-pick">
+      <div class="kicker">Pick a train</div>
+      <h2>Which train is it?</h2>
+      <p class="lede">Only trains that go to Hendon Central without a change are listed.</p>
+      <div class="field">
+        <label for="board">Getting on at</label>
+        <select id="board"></select>
+      </div>
+      <h3 class="sub" id="due-h">Leaving soon</h3>
+      <div class="picks" id="due"></div>
+      <h3 class="sub" id="gone-h">Already on the way</h3>
+      <div class="picks" id="gone"></div>
+    </section>
+  </div>
+
+  <section class="tile" id="t-travel">
+    <div class="kicker">Getting there</div>
+    <h2>Your time to the station</h2>
+    <p class="lede">How long you need to reach Hendon Central station. The page takes it off the train’s arrival time to give your time to leave.</p>
+    <div class="stepper" role="group" aria-label="Minutes to the station">
+      <button type="button" id="tr-less" aria-label="One minute less">−</button>
+      <output id="tr-val" class="num" for="tr-less tr-more">10 min</output>
+      <button type="button" id="tr-more" aria-label="One minute more">+</button>
+    </div>
+    <p class="after">Kept on this device only.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Test version, 10 December 2026. Live data from Transport for London, read every 10 seconds while a train is followed. Train positions and times are TfL’s own predictions, so they move when a train is held.</p>
+    <p>TfL lists trains about 30 minutes ahead. A train further away than that shows an estimated time until TfL lists it for Hendon Central.</p>
+    <p><a href="index.html">Commute</a><span class="sep">|</span><a href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener">TfL status</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* Follow one Northern line train to Hendon Central, live, and say when to leave for the station.
+     TfL's open data gives, for a station, every train due there in about the next 30 minutes (its number, where it is and
+     when it is expected) and, for a train number, that train's expected time at each stop ahead. While a train is followed
+     this page reads those by itself every 10 seconds, finds the train by its number, and between reads moves the train
+     along the line by the clock. Nothing needs to be pressed. */
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+    del(k) { try { localStorage.removeItem(k); } catch { /* storage unavailable */ } },
+  };
+  const TZ = 'Europe/London';
+  const hhmm = (ms) => new Date(ms).toLocaleString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const hhmmss = (ms) => new Date(ms).toLocaleString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  const wholeMin = (ms) => Math.floor(ms / 60000);
+  const MIN = 60000, DWELL = 25000;                    // a minute; the usual stop at a platform
+  const FAST = 10000, SLOW = 20000;                    // how often TfL is read: while a train is followed, and otherwise
+
+  /* Stations from Tottenham Court Road north to Hendon Central: TfL's id, the name, the usual minutes from arriving there
+     to arriving at Hendon Central (from TfL's own times on 9 and 10 December 2026; used only where TfL gives no time for
+     the train), and whether only Charing Cross branch trains call there. */
+  const LINE = [
+    ['940GZZLUTCR', 'Tottenham Court Road', 23.5, true],
+    ['940GZZLUGDG', 'Goodge Street', 22, true],
+    ['940GZZLUWRR', 'Warren Street', 20.5, true],
+    ['940GZZLUEUS', 'Euston', 19, false],
+    ['940GZZLUMTC', 'Mornington Crescent', 17.5, true],
+    ['940GZZLUCTN', 'Camden Town', 15.5, false],
+    ['940GZZLUCFM', 'Chalk Farm', 13, false],
+    ['940GZZLUBZP', 'Belsize Park', 11.5, false],
+    ['940GZZLUHTD', 'Hampstead', 9, false],
+    ['940GZZLUGGN', 'Golders Green', 5, false],
+    ['940GZZLUBTX', 'Brent Cross', 2, false],
+    ['940GZZLUHCL', 'Hendon Central', 0, false],
+  ];
+  const HI = LINE.length - 1, HCL = LINE[HI][0], END = LINE[HI][1], DEFAULT_BOARD = '940GZZLUWRR';
+  const idxOf = (id) => LINE.findIndex((s) => s[0] === id);
+  const nameOf = (i) => LINE[i][1];
+  const NAME_RX = LINE.map(([, n]) => new RegExp(n.replace('Court', 'C(?:our)?t\\.?').replace('Road', 'R(?:oa)?d\\.?').replace(/ /g, '\\s+'), 'i'));
+
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const S = {
+    board: store.get('follow.board', DEFAULT_BOARD),   // where the passenger gets on
+    travel: store.get('follow.travel', 10),            // minutes the reader needs to reach Hendon Central station
+    awake: store.get('follow.awake', true) !== false,  // keep the screen on while a train is followed
+    hcl: null, brd: null, brdFor: null,                // the two station lists as last read, and which station the second is for
+    hclOk: false, brdOk: false,                        // whether the latest read of each worked
+    veh: [], vehOk: false, vehFor: null,               // the followed train's own list (its time at each stop ahead), and whose it is
+    at: 0, failed: false, loaded: false,               // last good read, whether the latest read failed, any read finished
+    seen: Date.now(),                                  // last sign that someone is looking: a tap, a key, a scroll
+    skew: 0, skews: [],                                // how far this device's clock is from TfL's, and the last few measurements of it
+    run: {},                                           // minutes from a boarding station to Hendon Central, learnt from the lists
+    f: null,                                           // the train being followed
+    cands: { due: [], gone: [] },
+  };
+  if (idxOf(S.board) < 0 || S.board === HCL) S.board = DEFAULT_BOARD;
+  // A link from the Commute page can name the boarding station, as in follow.html#wrr. It is taken once, then dropped from
+  // the address so that a later choice in the list is not overruled by a reload.
+  const CODE = { tcr: 0, gdg: 1, wrr: 2, eus: 3, mtc: 4, ctn: 5, cfm: 6, bzp: 7, htd: 8, ggn: 9, btx: 10 };
+  const asked = CODE[String(location.hash || '').slice(1).toLowerCase()];
+  if (asked !== undefined) {
+    S.board = LINE[asked][0]; store.set('follow.board', S.board);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch { /* the address stays as it is */ }
+  }
+  S.travel = Number.isFinite(+S.travel) ? clamp(Math.round(+S.travel), 0, 60) : 10;
+
+  /* The time, by TfL's clock. Every answer from TfL carries the moment it was made, so the page can tell when this device's
+     clock is wrong (a laptop that has lost its time setting, say) and still count down to the right moment. An answer that
+     sat somewhere on its way here can only look older than it is, so the newest-looking of the last dozen is the one trusted;
+     a difference under two seconds is taken as none. */
+  const nowMs = () => Date.now() + S.skew;
+  function noteClock(arr) {
+    const ts = (Array.isArray(arr) ? arr : []).map((a) => Date.parse(a && a.timestamp)).filter(Number.isFinite);
+    if (!ts.length) return;
+    S.skews.push(Math.max(...ts) - Date.now());
+    if (S.skews.length > 12) S.skews.shift();
+    const best = Math.max(...S.skews);
+    S.skew = Math.abs(best) >= 2000 ? best : 0;
+  }
+
+  /* ---------- TfL ---------- */
+  const API = 'https://api.tfl.gov.uk';
+  async function tfl(path, timeout = 9000) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), timeout);
+    try {
+      const r = await fetch(`${API}${path}?t=${Math.floor(Date.now() / 1000)}`, { signal: ctl.signal, cache: 'no-store' });
+      if (!r.ok) throw new Error(`TfL answered ${r.status}`);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  const north = (a) => !!a && a.lineId === 'northern' && (/^north/i.test(a.platformName || '') || (!/bound/i.test(a.platformName || '') && a.direction === 'outbound'));
+  const when = (a) => Date.parse(a.expectedArrival) || nowMs() + (+a.timeToStation || 0) * 1000;
+  const words = (a) => String(a.currentLocation || '').replace(/\s+/g, ' ').trim();
+  // Northbound Northern line trains in a station's list, soonest first.
+  const tidy = (arr) => (Array.isArray(arr) ? arr : []).filter(north)
+    .map((a) => ({ id: String(a.vehicleId ?? '').trim(), towards: String(a.towards || a.destinationName || '').trim(), dest: `${a.towards || ''} ${a.destinationName || ''}`, loc: words(a), eta: when(a) }))
+    .sort((a, b) => a.eta - b.eta);
+  // One train's own list. TfL's train numbers are shared with trains on other lines, so only the Northern line's northbound
+  // entries are kept. i is the stop's place on LINE (-1: a stop outside this stretch, kept for its words about where the train is).
+  const tidyVeh = (arr, id) => (Array.isArray(arr) ? arr : []).filter((a) => north(a) && String(a.vehicleId ?? '').trim() === id)
+    .map((a) => ({ i: idxOf(String(a.naptanId || '')), dest: `${a.towards || ''} ${a.destinationName || ''}`, loc: words(a), eta: when(a) }));
+  const forHendon = (t) => /edgware|colindale|burnt oak|hendon/i.test(t.dest);
+  const viaBank = (t) => /bank/i.test(t.towards || '');
+  const solid = (id) => id !== '' && !/^0+$/.test(id);       // TfL uses 000 when it has no number for a train
+  const destText = (towards) => String(towards || 'Edgware').replace(/\bCX\b/i, 'Charing Cross');
+
+  /* Where a train is, from TfL's words ("At Camden Town Platform 1", "Between Camden Town and Chalk Farm",
+     "Approaching Golders Green", "Departed Chalk Farm"). Stations are numbered along LINE.
+     passed: the last station it has left behind (-1: none on this stretch); at: the station it is standing at;
+     next: its next stop; kind: at, left, between or near; off: the words name no station on this stretch. */
+  function locate(text, self = HI) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    const none = { off: true, passed: -1, at: null, next: null, kind: null };
+    const pos = ({ at = null, from = null, to = null }, kind) => {
+      if (at !== null) return { passed: at - 1, at, next: at < HI ? at + 1 : null, kind: 'at' };
+      if (from !== null && to !== null) return { passed: from, at: null, next: to, kind };
+      if (to !== null) return { passed: to - 1, at: null, next: to, kind };
+      return { passed: from, at: null, next: from < HI ? from + 1 : null, kind };
+    };
+    if (/^at platform\b/i.test(t)) return self >= 0 ? pos({ at: self }) : none;   // standing at the station the entry is for
+    const hits = [];
+    NAME_RX.forEach((rx, i) => { const m = rx.exec(t); if (m) hits.push({ i, x: m.index }); });
+    hits.sort((a, b) => a.x - b.x);
+    if (!hits.length) return none;
+    const a = hits[0].i;
+    if (/^(in )?between\b/i.test(t)) {
+      if (hits.length > 1) return pos({ from: Math.min(a, hits[1].i), to: Math.max(a, hits[1].i) }, 'between');
+      return / and /i.test(t.slice(0, hits[0].x)) ? pos({ to: a }, 'near') : pos({ from: a }, 'left');   // the other end is off this stretch
+    }
+    if (/^(approaching|arriving|south of)\b/i.test(t)) return pos({ to: a }, 'near');
+    if (/^(left|departed|departing|leaving|north of)\b/i.test(t)) return pos({ from: a }, 'left');
+    return pos({ at: a });
+  }
+  // How far along the line a position is, as one number, so two of TfL's descriptions can be compared.
+  const rank = (p) => (p.at !== null ? p.at * 4 : p.passed * 4 + ({ left: 1, between: 2, near: 3 }[p.kind] || 2));
+  // TfL's words, tidied for reading: no platform number, and "Departed" said plainly.
+  function say(loc, self = HI) {
+    const t = String(loc || '').replace(/\s+platform\s+\w+$/i, '').trim();
+    if (!t) return '';
+    if (/^at platform$/i.test(t)) return self >= 0 ? `At ${nameOf(self)}` : '';
+    return t.replace(/^(departed|left)\b/i, 'Just left');
+  }
+
+  /* ---------- how long the run to Hendon Central takes ---------- */
+  function learn(board) {                       // from trains that are in both lists
+    if (!S.hclOk || !S.brdOk) return;
+    const d = [];
+    for (const b of S.brd) {
+      if (!solid(b.id)) continue;
+      const m = S.hcl.filter((x) => x.id === b.id);
+      if (m.length === 1) { const v = (m[0].eta - b.eta) / MIN; if (v > 1 && v < 45) d.push(v); }
+    }
+    if (d.length) { d.sort((x, y) => x - y); S.run[board] = { v: d[Math.floor(d.length / 2)], at: Date.now() }; }
+  }
+  const runtime = (board) => { const r = S.run[board]; return (r && Date.now() - r.at < 15 * MIN ? r.v : LINE[idxOf(board)][2]) * MIN; };
+
+  /* ---------- the trains to pick from ---------- */
+  function pair(b, hcl, run, used) {            // the same train in the Hendon Central list
+    const m = hcl.filter((x) => !used.has(x) && x.id === b.id);
+    if (!m.length) return null;
+    const want = b.eta + run;
+    m.sort((x, y) => Math.abs(x.eta - want) - Math.abs(y.eta - want));
+    const off = Math.abs(m[0].eta - want);
+    return (solid(b.id) && m.length === 1 ? off < 15 * MIN : off < 4 * MIN) ? m[0] : null;
+  }
+  function candidates() {
+    const board = S.board, bi = idxOf(board), run = runtime(board), now = nowMs();
+    const hcl = S.hcl || [], haveBrd = S.brdOk && S.brdFor === board && !!S.brd, brd = haveBrd ? S.brd : [];
+    const used = new Set(), due = [], gone = [];
+    for (const b of brd) {                      // still to call at the boarding station
+      const h = pair(b, hcl, run, used);
+      if (h) used.add(h);
+      due.push({ id: b.id, towards: b.towards, loc: h ? h.loc : b.loc, self: h ? HI : bi, etaB: b.eta, sawB: true, etaH: h ? h.eta : b.eta + run, real: !!h });
+    }
+    for (const h of hcl) {                      // listed for Hendon Central but not due at the boarding station
+      if (used.has(h)) continue;
+      if (LINE[bi][3] && viaBank(h)) continue;  // a Bank branch train never calls there
+      const p = locate(h.loc);
+      const past = p && !p.off ? (p.passed >= bi || p.at === bi) : h.eta - run < now;
+      if (past) gone.push({ id: h.id, towards: h.towards, loc: h.loc, self: HI, left: true, leftAt: h.eta - run, etaH: h.eta, real: true });
+      else if (!haveBrd) due.push({ id: h.id, towards: h.towards, loc: h.loc, self: HI, etaB: h.eta - run, sawB: false, etaH: h.eta, real: true });   // no list for the boarding station: go by the clock
+    }
+    due.sort((a, b) => a.etaB - b.etaB);
+    gone.sort((a, b) => b.leftAt - a.leftAt);
+    return { due: due.slice(0, 5), gone: gone.slice(0, 5) };
+  }
+
+  /* ---------- following one train ---------- */
+  function follow(c) {
+    S.f = {
+      id: c.id, board: S.board, towards: c.towards, pickedAt: nowMs(), state: 'on',
+      etaH: c.etaH, real: c.real, loc: c.loc || '', self: c.self ?? HI,
+      left: !!c.left, leftAt: c.left ? c.leftAt : null, leftReal: false,
+      etaB: c.left ? null : c.etaB, sawB: !!c.sawB,
+      passed: -1, at: null, next: null, kind: null, far: -9,
+      times: {}, dep: {}, seg: null,            // TfL's time at each stop, when it was seen to leave a stop, and how far along the present stretch
+      miss: 0, gap: 0, renum: false, inAt: null, lostAt: null, known: null,
+    };
+    place(S.f, nowMs(), true);
+    save();
+    S.seen = Date.now();
+    if (S.awake) setAwake(true);
+    renderAll();
+    refocus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    refresh(true);
+  }
+  function stop() {
+    S.f = null; store.del('follow.train');
+    S.veh = []; S.vehOk = false; S.vehFor = null;
+    setAwake(false);
+    renderAll();
+    refocus();
+    refresh(true);
+  }
+  // The button or row just used has gone from the page: put the keyboard and screen-reader focus on the card instead of nowhere.
+  function refocus() {
+    const a = document.activeElement;
+    if (!a || a === document.body || a.closest('[hidden]') || !a.isConnected) $('stage').focus({ preventScroll: true });
+  }
+  const save = () => { if (S.f) { const { known, ...keep } = S.f; store.set('follow.train', keep); } };
+  /* Where the train is among the stops, never moving backwards. Also notes the moment it is first seen at a stop and
+     the moment it is seen to have left one. first: the train has only just been picked, so nothing has been seen to happen. */
+  function place(f, now, first = false) {
+    const was = f.at;
+    const p = f.loc ? locate(f.loc, f.self ?? HI) : null;
+    if (f.far === undefined) f.far = f.passed >= 0 || f.at !== null ? rank(f) : -9;   // how far along it has been seen (worked out once for a train saved by an older page)
+    if (p && !p.off && rank(p) >= f.far) { f.far = rank(p); f.passed = p.passed; f.at = p.at; f.next = p.next; f.kind = p.kind; }   // older words from another list are passed over
+    if (f.at !== null && !(f.times[f.at] && f.times[f.at].done)) {
+      const t = f.times[f.at];
+      f.times[f.at] = first ? { eta: now, real: false, done: true } : { eta: t && t.real ? Math.min(t.eta, now) : now, real: true, done: true };
+    }
+    for (const k of Object.keys(f.times)) {     // stops now behind it keep the last time TfL gave for them
+      const t = f.times[k];
+      if (+k <= f.passed && !t.done) f.times[k] = { eta: Math.min(t.eta, now), real: t.real, done: true };
+    }
+    if (!first && was !== null && f.at !== was && f.passed >= was && !f.dep[was]) f.dep[was] = now;
+  }
+  function renumbered(hcl, f) {                 // TfL can give a train a new number on the way: a train that has just appeared where this one was
+    if (!f.known) return null;
+    const m = hcl.filter((x) => !f.known.includes(x.id) && viaBank(x) === viaBank(f) && Math.abs(x.eta - f.etaH) < 100000)
+      .filter((x) => { const p = locate(x.loc); return !p || p.off || p.passed >= f.passed - 1; });
+    m.sort((x, y) => Math.abs(x.eta - f.etaH) - Math.abs(y.eta - f.etaH));
+    return m[0] || null;
+  }
+  /* The followed train's own list, checked to be the same train (its time for Hendon Central fits), one entry per stop. */
+  function vehicleFor(f) {
+    if (!S.vehOk || S.vehFor !== f.id || !S.veh.length) return null;
+    const fit = (r) => Math.abs(r.eta - (r.i === HI ? f.etaH : f.times[r.i] ? f.times[r.i].eta : f.etaH - LINE[r.i][2] * MIN));
+    const ends = S.veh.filter((r) => r.i === HI).sort((a, b) => fit(a) - fit(b));
+    if (ends.length ? fit(ends[0]) > 4 * MIN : !S.veh.some(forHendon)) return null;
+    const out = S.veh.filter((r) => r.i < 0);
+    for (let i = 0; i <= HI; i++) {
+      const m = S.veh.filter((r) => r.i === i).sort((a, b) => fit(a) - fit(b));
+      if (m.length) out.push(m[0]);
+    }
+    return out;
+  }
+  function track() {
+    const f = S.f;
+    if (f && f.state === 'lost' && S.hclOk && solid(f.id) && nowMs() - f.lostAt < 5 * MIN) {
+      const m = S.hcl.filter((x) => x.id === f.id && Math.abs(x.eta - f.etaH) < 8 * MIN);   // it is back in TfL's list
+      if (m.length === 1) { f.state = 'on'; f.miss = 0; f.left = true; if (f.leftAt === null) { f.leftAt = m[0].eta - runtime(f.board); f.leftReal = false; } }
+    }
+    if (!f || f.state !== 'on') return;
+    const now = nowMs(), bi = idxOf(f.board), run = runtime(f.board);
+    const hcl = S.hclOk ? S.hcl : null;                                   // null: that list was not read this time
+    const brd = S.brdOk && S.brdFor === f.board ? S.brd : null;
+    const mine = (list, ref) => {
+      const m = list.filter((x) => x.id === f.id);
+      if (!m.length) return null;
+      m.sort((x, y) => Math.abs(x.eta - ref) - Math.abs(y.eta - ref));    // if several trains share this number: the one whose time fits
+      return Math.abs(m[0].eta - ref) < (m.length === 1 && solid(f.id) ? 12 : 5) * MIN ? m[0] : null;   // numbers are reused through the day
+    };
+    const h = hcl ? mine(hcl, f.etaH) : undefined;
+    const b = !f.left && brd ? mine(brd, f.etaB ?? f.etaH - run) : undefined;
+
+    if (b) { f.etaB = b.eta; f.sawB = true; }
+    else if (!f.left && b === null) {           // the boarding station's list was read and the train is not in it
+      const p = h ? locate(h.loc) : null;
+      const byPlace = !!p && !p.off && p.passed >= bi;
+      const byClock = (f.etaB ?? (h ? h.eta : f.etaH) - run) - now < 90000;
+      if (byPlace || (byClock && (f.sawB || h))) {
+        f.left = true;
+        f.leftAt = f.sawB ? Math.min(f.etaB, now) : (h ? h.eta : f.etaH) - run;
+        f.leftReal = f.sawB;
+      }
+    }
+
+    if (h) { f.etaH = h.eta; f.real = true; f.loc = h.loc; f.self = HI; f.towards = h.towards || f.towards; f.miss = 0; f.known = hcl.map((x) => x.id); }
+    else if (b) { f.etaH = b.eta + run; f.real = false; f.loc = b.loc; f.self = bi; f.miss = 0; }
+    else if (h === null && (f.left || b === null)) {
+      // TfL was read, and the train is not listed for Hendon Central or at the boarding station
+      if (f.real && (f.etaH - now < 75000 || f.passed >= HI - 1)) { f.state = 'in'; f.inAt = Math.min(f.etaH, now); }
+      else if (f.real || f.etaH - now < 18 * MIN) {
+        const alt = f.real ? renumbered(hcl, f) : null;
+        if (alt) { f.id = alt.id; f.etaH = alt.eta; f.loc = alt.loc; f.self = HI; f.miss = 0; f.renum = true; f.known = hcl.map((x) => x.id); }
+        else {
+          if (!f.miss) f.gap = now;             // when it was first found missing
+          f.miss += 1;
+          if (now - f.gap >= 80000) { f.state = 'lost'; f.lostAt = now; }
+        }
+      }
+    }
+    if (f.state === 'on') {
+      const v = (h || b) ? vehicleFor(f) : null;
+      if (v) {
+        // TfL's time at each stop still ahead
+        for (const r of v) if (r.i > bi && r.i < HI && r.i > f.passed && r.i !== f.at && !(f.times[r.i] && f.times[r.i].done)) f.times[r.i] = { eta: r.eta, real: true };
+        // TfL renews a train's entries one stop at a time, so some carry newer words than others: use the furthest along
+        const cur = f.loc ? locate(f.loc, f.self ?? HI) : null;
+        let top = cur && !cur.off ? rank(cur) : -1;
+        for (const r of v) { const p = locate(r.loc, r.i); if (p && !p.off && rank(p) > top) { top = rank(p); f.loc = r.loc; f.self = r.i; } }
+      }
+      place(f, now);
+      if (h && f.at === HI) { f.state = 'in'; f.inAt = now; }
+    }
+    if (f.state !== 'on') setAwake(false);
+    save();
+  }
+
+  /* The stops this train makes from the boarding station to Hendon Central, as places on LINE. */
+  function routeOf(f) { const bi = idxOf(f.board), bank = viaBank(f); return LINE.map((s, i) => i).filter((i) => i >= bi && !(bank && LINE[i][3])); }
+  const timeAt = (f, i) => (i === HI ? f.etaH : f.times[i] ? f.times[i].eta : f.etaH - LINE[i][2] * MIN);
+  /* Where to draw the train, as a number along its stops: 0 is the boarding station, 1 its next stop and so on, and 2.4 is
+     four tenths of the way from the third stop to the fourth. TfL says which stretch the train is on. How far along the
+     stretch is worked out from the clock and TfL's time for the stop ahead, and it never runs backwards.
+     pre: before the train reaches the boarding station, how near it is (0 to 1). */
+  function where(f, now) {
+    const r = routeOf(f), n = r.length - 1, bi = r[0];
+    if (f.state === 'in') return { k: n, pre: null };
+    if (!f.left && f.at !== bi && f.passed < bi) return { k: 0, pre: clamp(1 - ((f.etaB ?? timeAt(f, bi)) - now) / (5 * MIN), 0, 0.94) };
+    if (f.at !== null && r.indexOf(f.at) >= 0) return { k: r.indexOf(f.at), pre: null };
+    let ka = 0;
+    for (let k = 0; k <= n; k++) if (r[k] <= f.passed) ka = k;
+    if (ka >= n) return { k: n, pre: null };
+    const a = r[ka], b = r[ka + 1], tb = timeAt(f, b);
+    const went = f.dep[a] ?? (a === bi && f.left && f.leftAt ? f.leftAt : (f.times[a] ? f.times[a].eta : tb - (LINE[a][2] - LINE[b][2]) * MIN) + DWELL);
+    let frac = tb > went ? (now - went) / (tb - went) : 0.5;
+    if (f.kind === 'near' && f.next === b) frac = Math.max(frac, 0.7);    // TfL says it is approaching the stop
+    frac = clamp(frac, 0.04, 0.96);
+    const s = f.seg;
+    if (s && s.a === a && s.b === b) {          // never backwards, and it makes up ground smoothly rather than in a jump
+      const room = clamp((now - s.t) / 1000, 0, 5) * 0.05;
+      frac = Math.max(s.frac, Math.min(frac, s.frac + room));
+    }
+    f.seg = { a, b, frac, t: now };
+    return { k: ka + frac, pre: null };
+  }
+
+  /* ---------- reading TfL ---------- */
+  let busy = false, nextAt = 0, again = false;
+  const following = () => !!S.f && S.f.state === 'on';
+  async function refresh(now = false) {
+    if (busy) { again = again || now; return; }
+    busy = true;
+    const began = Date.now();
+    const on = following();
+    const board = on ? S.f.board : S.board;
+    const needBoard = !on || !S.f.left;         // once the train has left the boarding station, its list is no longer read
+    const vid = on && solid(S.f.id) ? S.f.id : null;
+    const [h, b, v] = await Promise.allSettled([
+      tfl(`/StopPoint/${HCL}/Arrivals`),
+      needBoard ? tfl(`/StopPoint/${board}/Arrivals`) : null,
+      vid ? tfl(`/Vehicle/${encodeURIComponent(vid)}/Arrivals`) : null,
+    ]);
+    try {
+      S.hclOk = h.status === 'fulfilled' && Array.isArray(h.value);
+      if (S.hclOk) { noteClock(h.value); S.hcl = tidy(h.value); }
+      S.brdOk = needBoard && b.status === 'fulfilled' && Array.isArray(b.value);
+      if (S.brdOk) { S.brd = tidy(b.value).filter(forHendon); S.brdFor = board; }
+      S.vehOk = !!vid && v.status === 'fulfilled' && Array.isArray(v.value);
+      if (S.vehOk) { S.veh = tidyVeh(v.value, vid); S.vehFor = vid; }
+      S.failed = !S.hclOk;
+      if (S.hclOk) S.at = nowMs();
+      learn(board);
+      track();
+    } catch (e) {                               // an answer in a shape the page did not expect counts as a failed read; the next read goes ahead as usual
+      S.failed = true;
+      if (window.console) console.error(e);
+    }
+    S.loaded = true;
+    busy = false;
+    nextAt = began + (following() && !S.failed ? FAST : SLOW) - 400;
+    renderAll();
+    if (again) { again = false; refresh(); }
+  }
+  /* The page keeps itself up to date. While a train is followed it reads TfL whatever the browser says about the window
+     (a covered window or a preview pane can be reported as hidden while it is being watched). With no train followed it
+     reads while the page is on show, or for three minutes after the last tap, key press or scroll. */
+  const looking = () => document.visibilityState !== 'hidden' || Date.now() - S.seen < 3 * MIN;
+  function tick() {
+    if (!busy && Date.now() >= nextAt && (following() || looking())) refresh();
+    renderStage();
+    moveTrain();
+  }
+
+  /* ---------- keeping the screen on ---------- */
+  let lock = null;
+  const canLock = 'wakeLock' in navigator;
+  async function setAwake(on) {
+    try {
+      if (on && canLock && !lock && document.visibilityState === 'visible') {
+        lock = await navigator.wakeLock.request('screen');
+        lock.addEventListener('release', () => { lock = null; renderAwake(); });
+      } else if (!on && lock) { const l = lock; lock = null; await l.release(); }
+    } catch { lock = null; }                    // the device refused (for example in low power mode)
+    renderAwake();
+  }
+
+  /* ---------- the page ---------- */
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  const drawn = new WeakMap();
+  const html = (el, h) => { if (drawn.get(el) === h) return false; drawn.set(el, h); el.innerHTML = h; return true; };
+  const cls = (el, name) => { if (el.className !== name) el.className = name; };
+  const show = (el, on) => { if (el.hidden === on) el.hidden = !on; };
+  const data = (el, k, v) => { if (el.dataset[k] !== v) el.dataset[k] = v; };
+  let spoken = '';
+  const announce = (t) => { if (t !== spoken) { spoken = t; $('say').textContent = t; } };
+
+  function boardLine(f) {
+    const n = nameOf(idxOf(f.board));
+    if (f.left) return f.leftReal ? `The ${hhmm(f.leftAt)} from ${n}` : `Left ${n} about ${hhmm(f.leftAt)}`;
+    return `Due at ${n} at ${f.sawB ? '' : 'about '}${hhmm(f.etaB)}`;
+  }
+  function renderStage() {
+    const f = S.f, now = nowMs(), st = $('stage');
+    let mode = 'idle', tone = '', eyebrow = '', lead = '', big = '', unit = '', tag = '', detail = '', nowText = '', heard = '';
+    let sub = `Pick a train below. The page follows it by itself and tells you when to leave for ${END} station.`;
+    let leaveAt = '', leaveNote = '', arrAt = '', arrNote = '', about = '';
+    if (f && f.state === 'on') {
+      const leave = f.etaH - S.travel * MIN, toGo = leave - now, toArrive = f.etaH - now;
+      mode = 'on'; sub = ''; about = f.real ? '' : 'about';
+      eyebrow = boardLine(f);
+      if (toGo >= MIN) { lead = 'Leave in'; big = String(wholeMin(toGo)); unit = 'min'; tone = toGo <= 5 * MIN ? 'minor' : ''; }
+      else { big = 'Leave now'; tone = 'severe'; tag = toGo > -MIN ? '' : `You are ${wholeMin(-toGo)} min behind`; heard = 'Leave now.'; }
+      leaveAt = hhmm(leave); leaveNote = `${S.travel} min to the station`;
+      arrAt = hhmm(f.etaH); arrNote = toArrive >= MIN ? `in ${wholeMin(toArrive)} min` : 'due now';
+      nowText = say(f.loc, f.self ?? HI);
+    } else if (f && f.state === 'in') {
+      mode = 'in'; tone = 'good'; eyebrow = boardLine(f);
+      big = 'The train is in'; sub = `It reached ${END} at about ${hhmm(f.inAt)}.`; heard = `The train is in. ${sub}`;
+    } else if (f && f.state === 'lost') {
+      mode = 'lost'; tone = 'minor'; eyebrow = boardLine(f);
+      big = 'Lost sight of the train';
+      sub = `TfL no longer lists it for ${END}. It may have been held, renumbered or turned back early.`;
+      detail = `Its last time for ${END} was ${f.real ? '' : 'about '}${hhmm(f.etaH)}. Pick the train again below.`;
+      heard = `Lost sight of the train. ${sub}`;
+    }
+    data(st, 'mode', mode); data(st, 'tone', tone);
+    cls($('title'), mode === 'idle' ? 'st-title' : 'st-title vh');
+    put($('eyebrow'), eyebrow); show($('eyebrow'), !!eyebrow);
+    show($('ident'), !!f);
+    if (f) { put($('f-title'), destText(f.towards)); put($('f-lede'), `${f.id ? `train ${f.id}` : 'no train number'}${f.renum ? ', TfL changed its number on the way' : ''}`); }
+    put($('lead'), lead); show($('lead'), !!lead);
+    const h = $('headline');
+    html(h, unit ? `${esc(big)}<small aria-hidden="true">${esc(unit)}</small><span class="vh"> minutes</span>` : esc(big));
+    cls(h, `st-big num${unit ? '' : ' words'}`); show(h, !!big);
+    data(h, 'say', `${lead ? `${lead} ` : ''}${big}${unit ? ` ${unit}` : ''}`);
+    put($('tag'), tag); show($('tag'), !!tag);
+    put($('subhead'), sub); show($('subhead'), !!sub);
+    put($('detail'), detail); show($('detail'), !!detail);
+    show($('stats'), mode === 'on');
+    if (mode === 'on') {
+      const ab = about ? `<i>${about}</i> ` : '';
+      html($('leave-at'), `${ab}${esc(leaveAt)}`); put($('leave-n'), leaveNote);
+      html($('arr-at'), `${ab}${esc(arrAt)}`); put($('arr-n'), arrNote);
+    }
+    show($('mini'), mode === 'on' || mode === 'idle');
+    let ticks = '';
+    if (mode === 'on' || mode === 'idle') {
+      const r = mode === 'on' ? routeOf(f) : LINE.map((s, i) => i).filter((i) => i >= idxOf(S.board)), d0 = LINE[r[0]][2];
+      ticks = r.map((i, k) => `<i class="mini-tick${k === 0 || i === HI ? ' end' : ''}${mode === 'on' && (i <= f.passed || (k === 0 && f.left)) ? ' past' : ''}" style="left:${((d0 - LINE[i][2]) / d0 * 100).toFixed(2)}%"></i>`).join('');
+    }
+    html($('mini-ticks'), ticks);
+    put($('now-t'), mode === 'on' ? (nowText ? `${nowText}.` : 'On its way.') : `About ${Math.round(runtime(S.board) / MIN)} minutes from ${nameOf(idxOf(S.board))} to ${END}.`);
+    let meta = '';
+    if (S.loaded && S.failed) meta = `Can’t reach TfL. ${S.at ? `Last read at ${hhmmss(S.at)}. ` : ''}Trying again.`;
+    else if (mode === 'on' && f.miss > 0) meta = 'TfL is not listing this train just now. Holding its last time.';
+    put($('meta'), meta); show($('meta'), !!meta);
+    show($('f-stop'), mode === 'on');
+    show($('actions'), mode === 'in' || mode === 'lost');
+    put($('f-again'), mode === 'lost' ? 'Clear this train' : 'Follow another train');
+    // the live sign and the clock
+    const live = S.loaded && !S.failed && now - S.at < 45000;
+    const lb = $('live');
+    cls(lb, `live${!S.loaded ? '' : live ? ' on' : ' warn'}`);
+    const word = !S.loaded ? 'Starting' : live ? 'Live' : 'Not live';
+    const note = S.at ? `Read from TfL at ${hhmmss(S.at)}` : 'Reading TfL';
+    const name = `${word}. ${note}. Read again now`;
+    put($('live-t'), word);
+    if (lb.title !== note) lb.title = note;
+    if (lb.getAttribute('aria-label') !== name) lb.setAttribute('aria-label', name);
+    put($('clock'), hhmmss(now));
+    if (mode === 'on' && !heard) spoken = '';   // so that "Leave now" is said again if the time moved back and came round again
+    else announce(heard);
+    // the browser tab carries the answer too, for when the page is behind another tab or window
+    const tab = `${mode === 'on' ? `${lead ? `${lead} ${big} ${unit}` : big} · ` : mode === 'idle' ? '' : `${big} · `}Follow a train`;
+    if (document.title !== tab) document.title = tab;
+  }
+
+  /* The line, stop by stop. The rows are redrawn when TfL's news changes; the train itself is moved every second. */
+  let geo = null;
+  function renderLine() {
+    const f = S.f, on = !!f && f.state !== 'lost';
+    show($('t-follow'), on);
+    if (!on) { geo = null; return; }
+    const r = routeOf(f), bi = r[0], done = f.state === 'in';
+    put($('f-kicker'), done ? 'Journey finished' : 'Stop by stop');
+    const waiting = !done && !f.left && f.at !== bi && f.passed < bi;
+    const w = say(f.loc, f.self ?? HI);
+    let changed = html($('f-ahead'), waiting ? `<b>Not at ${esc(nameOf(bi))} yet.</b>${w ? ` ${esc(w)}.` : ''}` : '');
+    if ($('f-ahead').hidden === waiting) { show($('f-ahead'), waiting); changed = true; }
+    let ahead = null;                           // its next stop
+    if (!done && f.at === null) {
+      if (f.passed >= bi || f.left) ahead = r.find((i) => i > Math.max(f.passed, bi)) ?? null;
+      else if (f.next === bi || f.passed === bi - 1) ahead = bi;
+    }
+    const rows = r.map((i) => {
+      let c = 'later', note = '', tm = '';
+      if (done || i <= f.passed || (i === bi && f.left)) c = 'done';
+      else if (f.at === i) { c = 'here'; note = 'The train is here'; }
+      else if (ahead === i) { c = 'next'; note = 'Next stop'; }
+      const t = f.times[i];
+      if (i === HI) tm = done ? `Arrived ${hhmm(f.inAt)}` : `${f.real ? '' : 'About '}${hhmm(f.etaH)}`;
+      else if (i === bi) tm = c === 'here' ? '' : f.left ? `${f.leftReal ? 'Left' : 'Left about'} ${hhmm(f.leftAt)}` : `Due ${f.sawB ? '' : 'about '}${hhmm(f.etaB)}`;
+      else if (t && t.real) tm = hhmm(t.eta);
+      return `<li class="${c}${i === HI ? ' end' : ''}"><span class="nm"><b>${esc(nameOf(i))}</b>${note ? `<small>${note}</small>` : ''}</span><span class="tm num">${esc(tm)}${c === 'done' && i !== HI ? '<span class="vh"> passed</span>' : ''}</span></li>`;
+    }).join('');
+    if (html($('stops'), rows)) changed = true;
+    cls($('line'), `line${done ? ' still' : ''}`);
+    renderAwake();
+    if (changed || !geo) measure();
+    moveTrain();
+  }
+  function measure() {
+    geo = null;
+    if (!S.f || $('t-follow').hidden) return;
+    const line = $('line'), top = line.getBoundingClientRect().top;
+    const ys = [...$('stops').children].map((li) => { const b = li.getBoundingClientRect(); return b.top - top + b.height / 2; });
+    if (!ys.length) return;
+    const a = $('f-ahead'), pre = a.hidden ? ys[0] : a.getBoundingClientRect().top - top + 12;
+    geo = { ys, pre, w: $('mini-rail').getBoundingClientRect().width };
+    line.dataset.snap = '1';                    // the stops have shifted on the page: the train goes straight to its new place, with no slide
+    const set = (k, v) => line.style.setProperty(k, `${v.toFixed(1)}px`);
+    set('--y0', ys[0]); set('--h', ys[ys.length - 1] - ys[0]); set('--yp', pre); set('--hp', Math.max(0, ys[0] - pre));
+  }
+  function moveTrain() {
+    const f = S.f;
+    if (!f || f.state === 'lost' || !geo) return;
+    const w = where(f, nowMs()), ys = geo.ys, n = ys.length - 1;
+    const k0 = Math.min(n, Math.floor(w.k)), fr = w.k - k0;
+    const y = w.pre !== null ? geo.pre + (ys[0] - geo.pre) * w.pre : ys[k0] + (k0 < n ? (ys[k0 + 1] - ys[k0]) * fr : 0);
+    const line = $('line');
+    line.style.setProperty('--ty', `${y.toFixed(1)}px`);
+    line.style.setProperty('--f', (Math.max(0, y - ys[0]) / Math.max(1, ys[n] - ys[0])).toFixed(4));
+    const r = routeOf(f), d0 = LINE[r[0]][2], X = (k) => (d0 - LINE[r[k]][2]) / d0;
+    const p = w.pre !== null ? 0 : X(k0) + (k0 < n ? (X(k0 + 1) - X(k0)) * fr : 0);
+    const mini = $('mini');
+    mini.style.setProperty('--p', p.toFixed(4));
+    mini.style.setProperty('--x', `${(p * (geo.w || $('mini-rail').getBoundingClientRect().width)).toFixed(1)}px`);
+    if (line.dataset.snap) { void line.offsetWidth; requestAnimationFrame(() => { delete line.dataset.snap; }); }
+  }
+  function renderAwake() {
+    const a = $('f-awake');
+    show(a, canLock && following());
+    a.setAttribute('aria-pressed', String(!!lock));
+    put(a, lock ? 'Screen stays on' : 'Keep the screen on');
+  }
+
+  function renderPick() {
+    const f = S.f, on = !f || f.state !== 'on';
+    show($('t-pick'), on);
+    if (!on) return;
+    const bi = idxOf(S.board), n = nameOf(bi), now = nowMs();
+    const c = S.cands = candidates();
+    put($('due-h'), `Leaving ${n} soon`);
+    const none = (t) => `<p class="none">${esc(t)}</p>`;
+    const wait = !S.loaded ? 'Checking TfL…' : S.failed && !S.hcl ? 'Can’t reach TfL right now. Trying again every 20 seconds.' : '';
+    const row = (x, k, kind) => {
+      const about = x.real ? '' : 'about ';
+      const w = say(x.loc, x.self ?? HI) || 'On its way';
+      const toH = wholeMin(x.etaH - now);
+      const time = kind === 'due'
+        ? `<small>${x.sawB ? 'Due' : 'Due about'}</small><b>${hhmm(x.etaB)}</b>`
+        : `<small>Left about</small><b>${hhmm(x.leftAt)}</b>`;
+      const nb = (s) => s.replace(/ /g, ' ');                    // words that stay on one line together
+      const line = kind === 'due'
+        ? `${nb(x.etaB - now < MIN ? 'Due now' : `In ${wholeMin(x.etaB - now)} min`)}, ${nb(`${END} ${about}${hhmm(x.etaH)}`)}`
+        : `${nb(`${END} ${hhmm(x.etaH)}`)}, ${nb(toH >= 1 ? `in ${toH} min` : 'due now')}`;
+      return `<button class="pick" type="button" data-kind="${kind}" data-k="${k}"><span class="pk-time num">${time}</span><span class="pk-main"><b>${esc(w)}</b><span class="num">${esc(line)}</span></span><span class="go" aria-hidden="true"></span></button>`;
+    };
+    const due = wait ? none(wait) : c.due.length ? c.due.map((x, k) => row(x, k, 'due')).join('') : none(`No trains for ${END} are due at ${n} in the next 30 minutes.`);
+    const gone = wait ? '' : c.gone.length ? c.gone.map((x, k) => row(x, k, 'gone')).join('') : none(`None between ${n} and ${END} right now.`);
+    html($('due'), due); html($('gone'), gone);
+    show($('gone-h'), !wait); show($('gone'), !wait);
+  }
+
+  function renderTravel() {
+    put($('tr-val'), `${S.travel} min`);
+    $('tr-less').disabled = S.travel <= 0; $('tr-more').disabled = S.travel >= 60;
+  }
+  function renderAll() { renderStage(); renderLine(); renderPick(); renderTravel(); }
+
+  /* ---------- controls ---------- */
+  const sel = $('board');
+  sel.innerHTML = LINE.slice(0, HI).map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('');
+  sel.value = S.board;
+  sel.addEventListener('change', () => {
+    S.board = sel.value; store.set('follow.board', S.board);
+    S.brd = null; S.brdFor = null;
+    renderPick(); refresh(true);
+  });
+  const onPick = (ev) => {
+    const b = ev.target.closest('.pick');
+    if (!b) return;
+    const c = (S.cands[b.dataset.kind] || [])[+b.dataset.k];
+    if (c) follow(c);
+  };
+  $('due').addEventListener('click', onPick); $('gone').addEventListener('click', onPick);
+  $('f-stop').addEventListener('click', stop); $('f-again').addEventListener('click', stop);
+  $('f-awake').addEventListener('click', () => {
+    S.awake = !lock; store.set('follow.awake', S.awake);
+    setAwake(S.awake && following());
+  });
+  const step = (d) => { S.travel = clamp(S.travel + d, 0, 60); store.set('follow.travel', S.travel); renderTravel(); renderStage(); };
+  $('tr-less').addEventListener('click', () => step(-1)); $('tr-more').addEventListener('click', () => step(1));
+  $('live').addEventListener('click', () => refresh(true));
+  const back = () => {                          // the page is on show again, or back on line
+    if (S.awake && following()) setAwake(true);
+    if (nowMs() - S.at > 5000) refresh(true);
+  };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') back(); });
+  window.addEventListener('pageshow', back); window.addEventListener('focus', back); window.addEventListener('online', back);
+  for (const ev of ['pointerdown', 'keydown', 'scroll']) window.addEventListener(ev, () => { S.seen = Date.now(); }, { passive: true });
+  const resized = () => { measure(); moveTrain(); };
+  window.addEventListener('resize', resized);
+  if ('ResizeObserver' in window) new ResizeObserver(resized).observe($('line'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resized);
+
+  /* ---------- start ---------- */
+  const saved = store.get('follow.train');
+  if (saved && typeof saved === 'object' && idxOf(saved.board) >= 0 && Number.isFinite(saved.etaH)) {
+    const now = Date.now();
+    const keep = saved.state === 'on' ? now - saved.etaH < 10 * MIN && now - saved.pickedAt < 90 * MIN
+      : saved.state === 'in' ? now - saved.inAt < 15 * MIN : false;
+    if (keep) S.f = { passed: -1, at: null, next: null, kind: null, times: {}, dep: {}, seg: null, gap: 0, ...saved, known: null, miss: 0 }; else store.del('follow.train');
+  }
+  renderAll();
+  refresh();
+  if (S.awake && following()) setAwake(true);
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
